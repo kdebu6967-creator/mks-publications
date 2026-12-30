@@ -66,7 +66,6 @@
         transparent 80px
       );
     }
-    /* Custom scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #070709; }
     ::-webkit-scrollbar-thumb { background: #2A2A34; border-radius: 3px; }
@@ -125,10 +124,10 @@
         <span class="text-muted mr-2 uppercase tracking-wider text-[10px]">Pages:</span>
         <button onclick="navigate('guest')" data-nav="guest" class="seq-btn px-3 py-1 rounded-md border border-transparent hover:border-gold/40">01 Guest</button>
         <button onclick="navigate('login')" data-nav="login" class="seq-btn px-3 py-1 rounded-md border border-transparent hover:border-gold/40">02 Login</button>
-        <button onclick="navigate('depot')" data-nav="depot" class="seq-btn px-3 py-1 rounded-md border border-transparent hover:border-gold/40">03 Depot</button>
-        <button onclick="navigate('details')" data-nav="details" class="seq-btn px-3 py-1 rounded-md border border-transparent hover:border-gold/40">04 Details</button>
-        <button onclick="navigate('reader')" data-nav="reader" class="seq-btn px-3 py-1 rounded-md border border-transparent hover:border-gold/40">05 Reader</button>
-        <button onclick="navigate('library')" data-nav="library" class="seq-btn px-3 py-1 rounded-md border border-transparent hover:border-gold/40">06 Library</button>
+        <button onclick="requireAuth('depot')" data-nav="depot" class="seq-btn px-3 py-1 rounded-md border border-transparent hover:border-gold/40">03 Depot</button>
+        <button onclick="requireAuth('details')" data-nav="details" class="seq-btn px-3 py-1 rounded-md border border-transparent hover:border-gold/40">04 Details</button>
+        <button onclick="requireAuth('reader')" data-nav="reader" class="seq-btn px-3 py-1 rounded-md border border-transparent hover:border-gold/40">05 Reader</button>
+        <button onclick="requireAuth('library')" data-nav="library" class="seq-btn px-3 py-1 rounded-md border border-transparent hover:border-gold/40">06 Library</button>
         <button onclick="navigate('publish')" data-nav="publish" class="seq-btn px-3 py-1 rounded-md border border-transparent hover:border-gold/40">07 Publish</button>
         <button onclick="navigate('verify')" data-nav="verify" class="seq-btn px-3 py-1 rounded-md border border-transparent hover:border-gold/40">08 Verify</button>
       </div>
@@ -168,15 +167,15 @@
       </div>
     </section>
 
-    <!-- 02: LOGIN / GATEKEEPER PAGE -->
+    <!-- 02: LOGIN / GATEKEEPER PAGE (REAL FIREBASE AUTH) -->
     <section id="page-login" class="page-section hidden">
       <div class="max-w-md mx-auto px-4 py-16">
         <div class="bg-charcoal border gold-border rounded-2xl p-8 text-center">
           <svg class="w-16 h-14 mx-auto mb-4"><use href="#mks-logo"/></svg>
-          <h2 class="font-serif text-2xl font-bold gold-gradient">Member Access</h2>
-          <p class="text-muted text-xs mt-2">Sign in to unlock MKS Book Depot, Free Samples, My Library, and the Premium Web Reader.</p>
+          <h2 id="auth-page-title" class="font-serif text-2xl font-bold gold-gradient">Member Access</h2>
+          <p class="text-muted text-xs mt-2">Sign in with Google or your Email &amp; Password to unlock MKS Book Depot and the Premium Web Reader.</p>
 
-          <button onclick="performLogin('Devendra Verma (Member)', false)" class="mt-6 w-full py-3 rounded-xl bg-ivory text-obsidian font-semibold text-sm flex items-center justify-center gap-2 hover:bg-white transition">
+          <button onclick="loginWithGoogle()" class="mt-6 w-full py-3 rounded-xl bg-ivory text-obsidian font-semibold text-sm flex items-center justify-center gap-2 hover:bg-white transition">
             <i data-lucide="globe" class="w-4 h-4"></i> Continue with Google
           </button>
 
@@ -186,18 +185,19 @@
             <div class="h-px flex-1 bg-white/10"></div>
           </div>
 
-          <form onsubmit="event.preventDefault(); performLogin(document.getElementById('login-name').value || 'Reader', document.getElementById('login-premium').checked)" class="space-y-3 text-left">
-            <input id="login-name" type="text" placeholder="Your Name" class="w-full px-4 py-2.5 rounded-lg bg-obsidian border border-white/10 text-sm focus:border-gold outline-none" />
-            <input type="email" placeholder="Email Address" class="w-full px-4 py-2.5 rounded-lg bg-obsidian border border-white/10 text-sm focus:border-gold outline-none" />
-            <input type="password" placeholder="Password" class="w-full px-4 py-2.5 rounded-lg bg-obsidian border border-white/10 text-sm focus:border-gold outline-none" />
-            <label class="flex items-center gap-2 text-xs text-muted pt-1 cursor-pointer">
-              <input id="login-premium" type="checkbox" class="accent-gold" />
-              Simulate MKS Premium Membership
-            </label>
-            <button type="submit" class="w-full py-3 rounded-xl bg-gold text-obsidian font-semibold text-sm hover:bg-goldlight transition">
-              Enter Book Depot
+          <form onsubmit="handleEmailAuth(event)" class="space-y-3 text-left">
+            <input id="login-name" type="text" placeholder="Your Name (for Sign Up)" class="hidden w-full px-4 py-2.5 rounded-lg bg-obsidian border border-white/10 text-sm focus:border-gold outline-none" />
+            <input id="login-email" required type="email" placeholder="Email Address" class="w-full px-4 py-2.5 rounded-lg bg-obsidian border border-white/10 text-sm focus:border-gold outline-none" />
+            <input id="login-password" required minlength="6" type="password" placeholder="Password (min 6 characters)" class="w-full px-4 py-2.5 rounded-lg bg-obsidian border border-white/10 text-sm focus:border-gold outline-none" />
+            <p id="auth-error" class="hidden text-xs text-red-400 pt-1"></p>
+            <button id="auth-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-gold text-obsidian font-semibold text-sm hover:bg-goldlight transition">
+              Sign In
             </button>
           </form>
+
+          <button onclick="toggleAuthMode()" id="auth-toggle-btn" class="mt-4 text-xs text-gold hover:underline">
+            New here? Create an account (Sign Up)
+          </button>
         </div>
       </div>
     </section>
@@ -265,12 +265,12 @@
       </div>
     </section>
 
-    <!-- 05: PREMIUM IN-WEB READER (NO DOWNLOAD) -->
+    <!-- 05: PREMIUM IN-WEB READER -->
     <section id="page-reader" class="page-section hidden">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
-            <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">MKS Premium Web Reader · Download Disabled</span>
+            <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">MKS Premium Web Reader · Protected Mode</span>
             <h2 id="reader-title" class="font-serif text-xl font-bold">Class 12 Physics High-Yield Guide</h2>
           </div>
           <div class="flex items-center gap-2">
@@ -284,8 +284,6 @@
           <div class="text-xs text-gold/70 uppercase tracking-widest mb-4">MKS Protected Viewer</div>
           <div id="reader-body" class="text-sm sm:text-base text-gray-200 leading-8 space-y-4">
             <p><strong>Key Concept:</strong> Every MKS Publications guide is structured to eliminate repetition and highlight exact board-pattern scoring points.</p>
-            <p><strong>Mistake-Box Alert:</strong> Always check unit conversions before substituting values into numerical equations. Over 60% of lost marks in exams stem from sign errors or missing units.</p>
-            <p><strong>Protected Mode:</strong> This reader is available exclusively to MKS Premium members—read seamlessly online without downloading files. Right-click and text copying are disabled to protect author rights.</p>
           </div>
           <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-muted">
             <span>MKS Secure View</span>
@@ -310,7 +308,7 @@
       </div>
     </section>
 
-    <!-- 07: PUBLISH WITH US (OWNER-CONTROLLED) -->
+    <!-- 07: PUBLISH WITH US -->
     <section id="page-publish" class="page-section hidden">
       <div class="max-w-2xl mx-auto px-4 sm:px-6 py-12">
         <div class="bg-charcoal border gold-border rounded-2xl p-8">
@@ -383,21 +381,107 @@
     </div>
   </footer>
 
-  <!-- Auth Modal -->
-  <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-charcoal border gold-border rounded-2xl max-w-sm w-full p-6 text-center relative">
-      <button onclick="closeAuthModal()" class="absolute right-4 top-4 text-muted hover:text-ivory"><i data-lucide="x" class="w-5 h-5"></i></button>
-      <svg class="w-14 h-12 mx-auto mb-3"><use href="#mks-logo"/></svg>
-      <h3 class="font-serif text-xl font-bold gold-gradient">Unlock MKS Book Depot</h3>
-      <p class="text-xs text-muted mt-1 mb-5">Sign in to preview chapters, download watermarked PDFs, or use the MKS Premium Reader.</p>
-      <button onclick="performLogin('Devendra Verma', true)" class="w-full py-2.5 rounded-xl bg-gold text-obsidian font-semibold text-sm hover:bg-goldlight transition mb-2">
-        Quick Demo Login (Premium)
-      </button>
-      <button onclick="performLogin('Student Reader', false)" class="w-full py-2.5 rounded-xl border gold-border text-ivory text-sm hover:bg-white/5 transition">
-        Quick Demo Login (Standard)
-      </button>
-    </div>
-  </div>
+  <!-- Firebase Auth & App Script -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      updateProfile,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCuH3RsLtWxd6uaffGyq288ostpNhVGAmY",
+      authDomain: "mks-publications.firebaseapp.com",
+      projectId: "mks-publications",
+      storageBucket: "mks-publications.firebasestorage.app",
+      messagingSenderId: "538890350453",
+      appId: "1:538890350453:web:040c2a72cba4c7bf93ad3c",
+      measurementId: "G-NPQ95LD7KJ"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const googleProvider = new GoogleAuthProvider();
+
+    let isSignUpMode = false;
+
+    window.openAuthModal = () => navigate('login');
+
+    window.toggleAuthMode = () => {
+      isSignUpMode = !isSignUpMode;
+      document.getElementById('login-name').classList.toggle('hidden', !isSignUpMode);
+      document.getElementById('auth-page-title').textContent = isSignUpMode ? 'Create Account' : 'Member Access';
+      document.getElementById('auth-submit-btn').textContent = isSignUpMode ? 'Sign Up' : 'Sign In';
+      document.getElementById('auth-toggle-btn').textContent = isSignUpMode
+        ? 'Already have an account? Sign In'
+        : 'New here? Create an account (Sign Up)';
+      document.getElementById('auth-error').classList.add('hidden');
+    };
+
+    window.loginWithGoogle = async () => {
+      const errEl = document.getElementById('auth-error');
+      errEl.classList.add('hidden');
+      try {
+        await signInWithPopup(auth, googleProvider);
+        navigate('depot');
+      } catch (err) {
+        errEl.textContent = err.message.replace('Firebase: ', '');
+        errEl.classList.remove('hidden');
+      }
+    };
+
+    window.handleEmailAuth = async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('login-name').value.trim();
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      const errEl = document.getElementById('auth-error');
+      errEl.classList.add('hidden');
+
+      try {
+        if (isSignUpMode) {
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          if (name) await updateProfile(cred.user, { displayName: name });
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+        }
+        navigate('depot');
+      } catch (err) {
+        errEl.textContent = err.message.replace('Firebase: ', '');
+        errEl.classList.remove('hidden');
+      }
+    };
+
+    window.handleLogout = async () => {
+      await signOut(auth);
+      navigate('guest');
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        window.state.loggedIn = true;
+        window.state.userName = user.displayName || user.email.split('@')[0];
+        document.getElementById('user-badge').classList.remove('hidden');
+        document.getElementById('user-badge-text').textContent = window.state.userName;
+        const btn = document.getElementById('auth-btn');
+        btn.textContent = 'Sign Out';
+        btn.onclick = window.handleLogout;
+      } else {
+        window.state.loggedIn = false;
+        window.state.userName = '';
+        document.getElementById('user-badge').classList.add('hidden');
+        const btn = document.getElementById('auth-btn');
+        btn.textContent = 'Login / Sign Up';
+        btn.onclick = () => navigate('login');
+      }
+    });
+  </script>
 
   <script>
     const CATEGORIES = [
@@ -477,7 +561,7 @@
       }
     ];
 
-    let state = {
+    window.state = {
       loggedIn: false,
       userName: '',
       isPremium: false,
@@ -502,40 +586,14 @@
     }
 
     function requireAuth(targetPage) {
-      if (state.loggedIn) return navigate(targetPage);
-      openAuthModal();
-    }
-
-    function openAuthModal() {
-      document.getElementById('auth-modal').classList.remove('hidden');
-    }
-
-    function closeAuthModal() {
-      document.getElementById('auth-modal').classList.add('hidden');
-    }
-
-    function performLogin(name, premium) {
-      state.loggedIn = true;
-      state.userName = name;
-      state.isPremium = premium;
-      closeAuthModal();
-      document.getElementById('user-badge').classList.remove('hidden');
-      document.getElementById('user-badge-text').textContent = premium ? name + ' · Premium' : name;
-      document.getElementById('auth-btn').textContent = 'Sign Out';
-      document.getElementById('auth-btn').onclick = () => {
-        state.loggedIn = false;
-        document.getElementById('user-badge').classList.add('hidden');
-        document.getElementById('auth-btn').textContent = 'Login / Sign Up';
-        document.getElementById('auth-btn').onclick = openAuthModal;
-        navigate('guest');
-      };
-      navigate('depot');
+      if (window.state.loggedIn) return navigate(targetPage);
+      navigate('login');
     }
 
     function renderGuestPreviews() {
       const container = document.getElementById('guest-preview-grid');
       container.innerHTML = BOOKS.slice(0, 4).map(b => `
-        <div onclick="openAuthModal()" class="cursor-pointer group bg-charcoal border border-white/10 hover:border-gold/50 rounded-xl p-5 transition relative overflow-hidden">
+        <div onclick="requireAuth('depot')" class="cursor-pointer group bg-charcoal border border-white/10 hover:border-gold/50 rounded-xl p-5 transition relative overflow-hidden">
           <div class="absolute top-3 right-3 text-gold/80"><i data-lucide="lock" class="w-4 h-4"></i></div>
           <span class="text-[10px] uppercase tracking-wider text-gold">${b.language}</span>
           <h3 class="font-serif font-semibold mt-2 text-sm group-hover:text-gold transition">${b.title}</h3>
@@ -551,18 +609,18 @@
     function renderCategoryTabs() {
       const el = document.getElementById('category-tabs');
       el.innerHTML = CATEGORIES.map(c => `
-        <button onclick="setCategory('${c.replace(/'/g, "\\'")}')" class="px-4 py-1.5 rounded-full text-xs whitespace-nowrap border transition ${state.category === c ? 'bg-gold text-obsidian border-gold font-semibold' : 'bg-charcoal border-white/10 text-muted hover:text-ivory'}">${c}</button>
+        <button onclick="setCategory('${c.replace(/'/g, "\\'")}')" class="px-4 py-1.5 rounded-full text-xs whitespace-nowrap border transition ${window.state.category === c ? 'bg-gold text-obsidian border-gold font-semibold' : 'bg-charcoal border-white/10 text-muted hover:text-ivory'}">${c}</button>
       `).join('');
     }
 
     function setCategory(cat) {
-      state.category = cat;
+      window.state.category = cat;
       renderCategoryTabs();
       renderDepot();
     }
 
     function setLanguage(lang) {
-      state.language = lang;
+      window.state.language = lang;
       document.querySelectorAll('.lang-btn').forEach(b => {
         const active = b.dataset.lang === lang;
         b.className = `lang-btn px-3 py-1.5 rounded-md ${active ? 'bg-gold text-obsidian font-semibold' : 'text-muted hover:text-ivory'}`;
@@ -575,8 +633,7 @@
       const grid = document.getElementById('depot-grid');
       const panel = document.getElementById('mks-specials-panel');
 
-      // Show MKS Specials 3-level panel when 'MKS Specials' tab is active
-      if (state.category === 'MKS Specials') {
+      if (window.state.category === 'MKS Specials') {
         if (panel) {
           panel.classList.remove('hidden');
           renderMksSpecials();
@@ -589,8 +646,8 @@
 
       const q = (document.getElementById('search-input')?.value || '').toLowerCase();
       const filtered = BOOKS.filter(b => {
-        const matchCat = state.category === 'All' || b.tags.includes(state.category);
-        const matchLang = state.language === 'All' || b.language === state.language;
+        const matchCat = window.state.category === 'All' || b.tags.includes(window.state.category);
+        const matchLang = window.state.language === 'All' || b.language === window.state.language;
         const matchQ = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q);
         return matchCat && matchLang && matchQ;
       });
@@ -620,12 +677,12 @@
     }
 
     function viewBook(id) {
-      state.selectedBook = BOOKS.find(b => b.id === id) || BOOKS[0];
+      window.state.selectedBook = BOOKS.find(b => b.id === id) || BOOKS[0];
       navigate('details');
     }
 
     function renderDetails() {
-      const b = state.selectedBook;
+      const b = window.state.selectedBook;
       document.getElementById('details-container').innerHTML = `
         <div class="bg-obsidian border gold-border rounded-xl p-6 flex flex-col items-center justify-center text-center min-h-[260px]">
           <svg class="w-16 h-14 mb-4"><use href="#mks-logo"/></svg>
@@ -648,18 +705,18 @@
               <i data-lucide="book-open" class="w-4 h-4"></i> Read in Premium Reader
             </button>
           </div>
-          <p class="text-[11px] text-muted mt-3">Standard buyers receive a watermarked PDF download. MKS Premium members read directly in the protected web reader without downloading.</p>
+          <p class="text-[11px] text-muted mt-3">Standard buyers receive a watermarked PDF download. MKS Premium members read directly in the protected web reader.</p>
         </div>
       `;
       lucide.createIcons();
     }
 
     function downloadWatermarked(title) {
-      alert(`Demo Checkout: "${title}" would download with dynamic watermark stamped for ${state.userName || 'Buyer'}.`);
+      alert(`Demo Checkout: "${title}" would download with dynamic watermark stamped for ${window.state.userName || 'Buyer'}.`);
     }
 
     function openReader(id) {
-      const b = BOOKS.find(x => x.id === id) || state.selectedBook;
+      const b = BOOKS.find(x => x.id === id) || window.state.selectedBook;
       document.getElementById('reader-title').textContent = b.title;
       const bodyEl = document.getElementById('reader-body');
       if (b.link) {
@@ -667,8 +724,7 @@
       } else {
         bodyEl.innerHTML = `
           <p><strong>Key Concept:</strong> Every MKS Publications guide is structured to eliminate repetition and highlight exact board-pattern scoring points.</p>
-          <p><strong>Mistake-Box Alert:</strong> Always check unit conversions before substituting values into numerical equations. Over 60% of lost marks in exams stem from sign errors or missing units.</p>
-          <p><strong>Protected Mode:</strong> This reader is available exclusively to MKS Premium members—read seamlessly online without downloading files.</p>
+          <p><strong>Mistake-Box Alert:</strong> Always check unit conversions before substituting values into numerical equations.</p>
         `;
       }
       navigate('reader');
@@ -676,11 +732,11 @@
 
     function renderLibrary() {
       const grid = document.getElementById('library-grid');
-      const myBooks = BOOKS.filter(b => state.library.includes(b.id) || state.isPremium);
+      const myBooks = BOOKS.filter(b => window.state.library.includes(b.id) || window.state.isPremium);
       grid.innerHTML = myBooks.map(b => `
         <div class="bg-charcoal border gold-border rounded-xl p-5 flex flex-col justify-between">
           <div>
-            <span class="text-[10px] uppercase tracking-wider text-gold">${state.isPremium ? 'Unlocked via MKS Premium' : 'Purchased Edition'}</span>
+            <span class="text-[10px] uppercase tracking-wider text-gold">${window.state.isPremium ? 'Unlocked via MKS Premium' : 'Purchased Edition'}</span>
             <h3 class="font-serif font-bold mt-2">${b.title}</h3>
             <p class="text-xs text-muted mt-1">by ${b.author}</p>
           </div>
