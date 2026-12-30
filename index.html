@@ -647,6 +647,125 @@
 
     renderGuestPreviews();
     navigate('guest');
+    // === MKS SPECIALS (Class 6-12 -> Subject -> 10+ Sample Papers) ===
+const MKS_CLASS_SUBJECTS = {
+  "Class 12": ["Biology", "Physics", "Chemistry", "Mathematics", "English", "Physical Education"],
+  "Class 11": ["Biology", "Physics", "Chemistry", "Mathematics", "English", "Physical Education"],
+  "Class 10": ["Science", "Mathematics", "Social Science", "English", "Hindi"],
+  "Class 9":  ["Science", "Mathematics", "Social Science", "English", "Hindi"],
+  "Class 8":  ["Science", "Mathematics", "Social Science", "English", "Hindi", "Sanskrit"],
+  "Class 7":  ["Science", "Mathematics", "Social Science", "English", "Hindi", "Sanskrit"],
+  "Class 6":  ["Science", "Mathematics", "Social Science", "English", "Hindi", "Sanskrit"]
+};
+
+// Yahan apne Google Drive '/preview' links add karte jao
+const MKS_LIVE_PAPERS = {
+  "Class 12": {
+    "Biology": {
+      1: {
+        title: "Class 12 Biology MCQ Vault (MKS Special)",
+        type: "13 Chapters · 650 MCQs",
+        link: "https://drive.google.com/file/d/1ZK_7Of4zxh0nhigbzNTKwdMordvBLKw-/preview"
+      }
+      // Paper 2 add karne ke liye:
+      // 2: { title: "Biology Sample Paper 02", type: "Board Pattern", link: "DRIVE_PREVIEW_LINK" }
+    }
+  }
+};
+
+let mksState = { cls: "Class 12", subject: "Biology" };
+
+function renderMksSpecials() {
+  const clsContainer = document.getElementById("mks-class-tabs");
+  const subContainer = document.getElementById("mks-subject-tabs");
+  const grid = document.getElementById("mks-papers-grid");
+  if (!clsContainer || !subContainer || !grid) return;
+
+  // Classes 6-12
+  clsContainer.innerHTML = Object.keys(MKS_CLASS_SUBJECTS).map(c => {
+    const active = c === mksState.cls;
+    return `<button onclick="selectMksClass('${c}')" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition border ${active ? 'bg-gold text-obsidian border-gold' : 'bg-surface text-ivory border-white/10 hover:border-gold/50'}">${c}</button>`;
+  }).join("");
+
+  // Subjects
+  const subjects = MKS_CLASS_SUBJECTS[mksState.cls] || [];
+  if (!subjects.includes(mksState.subject)) mksState.subject = subjects[0];
+
+  subContainer.innerHTML = subjects.map(s => {
+    const active = s === mksState.subject;
+    return `<button onclick="selectMksSubject('${s}')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition border ${active ? 'bg-gold/20 text-gold border-gold' : 'bg-obsidian text-muted border-white/10 hover:text-ivory'}">${s}</button>`;
+  }).join("");
+
+  // 10 Sample Papers per Subject
+  const liveMap = (MKS_LIVE_PAPERS[mksState.cls] && MKS_LIVE_PAPERS[mksState.cls][mksState.subject]) || {};
+  let cards = "";
+  for (let i = 1; i <= 10; i++) {
+    const num = String(i).padStart(2, "0");
+    const live = liveMap[i];
+    const title = live ? live.title : `${mksState.cls} ${mksState.subject} · Sample Paper ${num}`;
+    const type = live ? live.type : "MKS Special · Board Pattern";
+
+    cards += `
+      <div class="p-4 rounded-xl bg-surface border ${live ? 'border-gold/50' : 'border-white/10'} flex flex-col justify-between gap-3">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded ${live ? 'bg-gold/20 text-gold' : 'bg-white/5 text-muted'}">
+              ${live ? 'LIVE PDF' : 'Paper ' + num}
+            </span>
+          </div>
+          <h4 class="text-sm font-semibold text-ivory leading-snug">${title}</h4>
+          <p class="text-[11px] text-muted mt-1">${type}</p>
+        </div>
+        ${live
+          ? `<button onclick="openMksPdf('${title.replace(/'/g, "\\'")}', '${live.link}')" class="w-full py-2 rounded-lg bg-gold text-obsidian text-xs font-semibold hover:opacity-90 transition">Open in Web Reader</button>`
+          : `<button disabled class="w-full py-2 rounded-lg bg-white/5 text-muted text-xs font-medium cursor-not-allowed">Coming Soon</button>`
+        }
+      </div>
+    `;
+  }
+  grid.innerHTML = cards;
+}
+
+function selectMksClass(c) {
+  mksState.cls = c;
+  mksState.subject = MKS_CLASS_SUBJECTS[c][0];
+  renderMksSpecials();
+}
+
+function selectMksSubject(s) {
+  mksState.subject = s;
+  renderMksSpecials();
+}
+
+function openMksPdf(title, link) {
+  const titleEl = document.getElementById("reader-title");
+  const bodyEl = document.getElementById("reader-body");
+  if (titleEl && bodyEl && typeof navigate === "function") {
+    titleEl.textContent = title;
+    bodyEl.innerHTML = `<iframe src="${link}" class="w-full h-[650px] rounded-xl border gold-border bg-obsidian" allow="autoplay"></iframe>`;
+    navigate("reader");
+  } else {
+    window.open(link, "_blank");
+  }
+}
+
+// Automatically show panel when 'MKS Specials' tab is clicked
+function toggleMksSpecialsPanel(activeCategory) {
+  const panel = document.getElementById("mks-specials-panel");
+  if (!panel) return;
+  if (activeCategory === "MKS Specials") {
+    panel.classList.remove("hidden");
+    renderMksSpecials();
+  } else {
+    panel.classList.add("hidden");
+  }
+}
+
+// Initial render check
+document.addEventListener("DOMContentLoaded", () => {
+  renderMksSpecials();
+});
+
   </script>
 </body>
 </html>
