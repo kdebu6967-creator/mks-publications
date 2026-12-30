@@ -110,7 +110,8 @@
 
       <div class="flex items-center gap-3">
         <span id="user-badge" class="hidden sm:inline-flex items-center gap-1.5 text-xs px-3 py-1 rounded-full bg-gold/10 text-gold border gold-border">
-          <i data-lucide="crown" class="w-3.5 h-3.5"></i> <span id="user-badge-text">Member</span>
+          <i data-lucide="crown" class="w-3.5 h-3.5"></i>
+          <span id="user-badge-text">Member</span>
         </span>
         <button id="auth-btn" onclick="openAuthModal()" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-gold text-obsidian hover:bg-goldlight transition">
           Login / Sign Up
@@ -180,7 +181,9 @@
           </button>
 
           <div class="my-5 flex items-center gap-3 text-xs text-muted">
-            <div class="h-px flex-1 bg-white/10"></div> OR <div class="h-px flex-1 bg-white/10"></div>
+            <div class="h-px flex-1 bg-white/10"></div>
+            OR
+            <div class="h-px flex-1 bg-white/10"></div>
           </div>
 
           <form onsubmit="event.preventDefault(); performLogin(document.getElementById('login-name').value || 'Reader', document.getElementById('login-premium').checked)" class="space-y-3 text-left">
@@ -188,7 +191,8 @@
             <input type="email" placeholder="Email Address" class="w-full px-4 py-2.5 rounded-lg bg-obsidian border border-white/10 text-sm focus:border-gold outline-none" />
             <input type="password" placeholder="Password" class="w-full px-4 py-2.5 rounded-lg bg-obsidian border border-white/10 text-sm focus:border-gold outline-none" />
             <label class="flex items-center gap-2 text-xs text-muted pt-1 cursor-pointer">
-              <input id="login-premium" type="checkbox" class="accent-gold" /> Simulate MKS Premium Membership
+              <input id="login-premium" type="checkbox" class="accent-gold" />
+              Simulate MKS Premium Membership
             </label>
             <button type="submit" class="w-full py-3 rounded-xl bg-gold text-obsidian font-semibold text-sm hover:bg-goldlight transition">
               Enter Book Depot
@@ -220,6 +224,33 @@
         </div>
 
         <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto pb-3 mb-6"></div>
+
+        <!-- MKS Specials Panel: Class 6-12 -> Subject -> 10+ Sample Papers -->
+        <div id="mks-specials-panel" class="hidden mb-10 p-5 sm:p-6 rounded-2xl bg-charcoal border gold-border">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div>
+              <h2 class="font-serif text-xl sm:text-2xl gold-gradient font-semibold">MKS Specials · Sample Papers Vault</h2>
+              <p class="text-xs sm:text-sm text-muted mt-1">Select Class (6–12) → Subject → Paper (10+ per subject)</p>
+            </div>
+            <span class="text-xs px-3 py-1 rounded-full bg-gold/10 text-gold border gold-border">Class 6–12</span>
+          </div>
+
+          <div class="mb-4">
+            <p class="text-[11px] uppercase tracking-wider text-muted mb-2">1. Select Class</p>
+            <div id="mks-class-tabs" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="mb-6">
+            <p class="text-[11px] uppercase tracking-wider text-muted mb-2">2. Select Subject</p>
+            <div id="mks-subject-tabs" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div>
+            <p class="text-[11px] uppercase tracking-wider text-muted mb-3">3. Sample Papers</p>
+            <div id="mks-papers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </div>
+        </div>
+
         <div id="depot-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
       </div>
     </section>
@@ -246,21 +277,20 @@
             <button onclick="alert('Page bookmarked to My Library!')" class="px-3 py-1.5 rounded-lg border gold-border text-xs hover:bg-gold/10 flex items-center gap-1.5">
               <i data-lucide="bookmark" class="w-3.5 h-3.5 text-gold"></i> Bookmark
             </button>
-            <button onclick="navigate('details')" class="px-3 py-1.5 rounded-lg bg-white/10 text-xs hover:bg-white/20">Close Reader</button>
+            <button onclick="navigate('depot')" class="px-3 py-1.5 rounded-lg bg-white/10 text-xs hover:bg-white/20">Close Reader</button>
           </div>
         </div>
-
-        <div class="no-select watermark-bg bg-charcoal border gold-border rounded-2xl p-8 sm:p-12 min-h-[420px] flex flex-col justify-between relative overflow-hidden">
-          <div class="text-xs text-gold/70 uppercase tracking-widest mb-4">Chapter 01 · High-Yield Board &amp; NEET Preview</div>
+        <div class="no-select watermark-bg bg-charcoal border gold-border rounded-2xl p-4 sm:p-6 min-h-[420px] flex flex-col justify-between relative overflow-hidden">
+          <div class="text-xs text-gold/70 uppercase tracking-widest mb-4">MKS Protected Viewer</div>
           <div id="reader-body" class="text-sm sm:text-base text-gray-200 leading-8 space-y-4">
             <p><strong>Key Concept:</strong> Every MKS Publications guide is structured to eliminate repetition and highlight exact board-pattern scoring points.</p>
             <p><strong>Mistake-Box Alert:</strong> Always check unit conversions before substituting values into numerical equations. Over 60% of lost marks in exams stem from sign errors or missing units.</p>
             <p><strong>Protected Mode:</strong> This reader is available exclusively to MKS Premium members—read seamlessly online without downloading files. Right-click and text copying are disabled to protect author rights.</p>
           </div>
-          <div class="mt-8 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-muted">
-            <span>Progress: 12%</span>
-            <div class="w-40 h-1.5 bg-white/10 rounded-full overflow-hidden"><div class="w-1/6 h-full bg-gold"></div></div>
-            <span>Page 1 of 14</span>
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-muted">
+            <span>MKS Secure View</span>
+            <div class="w-40 h-1.5 bg-white/10 rounded-full overflow-hidden"><div class="w-full h-full bg-gold/60"></div></div>
+            <span>Verified Edition</span>
           </div>
         </div>
       </div>
@@ -289,7 +319,6 @@
             <h1 class="font-serif text-2xl sm:text-3xl font-bold gold-gradient">Publish With MKS Publications</h1>
             <p class="text-xs text-muted mt-2">Authors submit inquiries here. After review and personal discussion, the MKS Publications team officially publishes approved works to the Book Depot.</p>
           </div>
-
           <form onsubmit="submitInquiry(event)" class="space-y-4">
             <div class="grid sm:grid-cols-2 gap-4">
               <input required type="text" placeholder="Author Full Name" class="px-4 py-2.5 rounded-lg bg-obsidian border border-white/10 text-sm focus:border-gold outline-none" />
@@ -337,7 +366,6 @@
         </div>
       </div>
     </section>
-
   </main>
 
   <!-- Footer -->
@@ -407,6 +435,7 @@
         tags: ['By Devendra Verma', 'NEET, JEE & Other Competitions'],
         language: 'English',
         price: '₹249',
+        link: 'https://drive.google.com/file/d/1ZK_7Of4zxh0nhigbzNTKwdMordvBLKw-/preview',
         desc: '13-chapter board & NEET MCQ Vault with 50 non-repetitive questions per chapter and a separate answer sheet.',
         chapters: '13 Chapters · 650 MCQs'
       },
@@ -477,8 +506,13 @@
       openAuthModal();
     }
 
-    function openAuthModal() { document.getElementById('auth-modal').classList.remove('hidden'); }
-    function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); }
+    function openAuthModal() {
+      document.getElementById('auth-modal').classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-modal').classList.add('hidden');
+    }
 
     function performLogin(name, premium) {
       state.loggedIn = true;
@@ -521,7 +555,12 @@
       `).join('');
     }
 
-    function setCategory(cat) { state.category = cat; renderCategoryTabs(); renderDepot(); }
+    function setCategory(cat) {
+      state.category = cat;
+      renderCategoryTabs();
+      renderDepot();
+    }
+
     function setLanguage(lang) {
       state.language = lang;
       document.querySelectorAll('.lang-btn').forEach(b => {
@@ -533,6 +572,21 @@
 
     function renderDepot() {
       renderCategoryTabs();
+      const grid = document.getElementById('depot-grid');
+      const panel = document.getElementById('mks-specials-panel');
+
+      // Show MKS Specials 3-level panel when 'MKS Specials' tab is active
+      if (state.category === 'MKS Specials') {
+        if (panel) {
+          panel.classList.remove('hidden');
+          renderMksSpecials();
+        }
+        grid.innerHTML = '';
+        return;
+      } else if (panel) {
+        panel.classList.add('hidden');
+      }
+
       const q = (document.getElementById('search-input')?.value || '').toLowerCase();
       const filtered = BOOKS.filter(b => {
         const matchCat = state.category === 'All' || b.tags.includes(state.category);
@@ -540,7 +594,7 @@
         const matchQ = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q);
         return matchCat && matchLang && matchQ;
       });
-      const grid = document.getElementById('depot-grid');
+
       if (!filtered.length) {
         grid.innerHTML = `<div class="col-span-full text-center py-12 text-muted text-sm">No MKS editions found matching your filter.</div>`;
         return;
@@ -607,6 +661,16 @@
     function openReader(id) {
       const b = BOOKS.find(x => x.id === id) || state.selectedBook;
       document.getElementById('reader-title').textContent = b.title;
+      const bodyEl = document.getElementById('reader-body');
+      if (b.link) {
+        bodyEl.innerHTML = `<iframe src="${b.link}" class="w-full h-[650px] rounded-xl border gold-border bg-obsidian" allow="autoplay"></iframe>`;
+      } else {
+        bodyEl.innerHTML = `
+          <p><strong>Key Concept:</strong> Every MKS Publications guide is structured to eliminate repetition and highlight exact board-pattern scoring points.</p>
+          <p><strong>Mistake-Box Alert:</strong> Always check unit conversions before substituting values into numerical equations. Over 60% of lost marks in exams stem from sign errors or missing units.</p>
+          <p><strong>Protected Mode:</strong> This reader is available exclusively to MKS Premium members—read seamlessly online without downloading files.</p>
+        `;
+      }
       navigate('reader');
     }
 
@@ -645,127 +709,98 @@
       }
     }
 
+    // === MKS SPECIALS (Class 6-12 -> Subject -> 10+ Sample Papers) ===
+    const MKS_CLASS_SUBJECTS = {
+      "Class 12": ["Biology", "Physics", "Chemistry", "Mathematics", "English", "Physical Education"],
+      "Class 11": ["Biology", "Physics", "Chemistry", "Mathematics", "English", "Physical Education"],
+      "Class 10": ["Science", "Mathematics", "Social Science", "English", "Hindi"],
+      "Class 9":  ["Science", "Mathematics", "Social Science", "English", "Hindi"],
+      "Class 8":  ["Science", "Mathematics", "Social Science", "English", "Hindi", "Sanskrit"],
+      "Class 7":  ["Science", "Mathematics", "Social Science", "English", "Hindi", "Sanskrit"],
+      "Class 6":  ["Science", "Mathematics", "Social Science", "English", "Hindi", "Sanskrit"]
+    };
+
+    const MKS_LIVE_PAPERS = {
+      "Class 12": {
+        "Biology": {
+          1: {
+            title: "Class 12 Biology MCQ Vault (MKS Special)",
+            type: "13 Chapters · 650 MCQs",
+            link: "https://drive.google.com/file/d/1ZK_7Of4zxh0nhigbzNTKwdMordvBLKw-/preview"
+          }
+        }
+      }
+    };
+
+    let mksState = { cls: "Class 12", subject: "Biology" };
+
+    function renderMksSpecials() {
+      const clsContainer = document.getElementById("mks-class-tabs");
+      const subContainer = document.getElementById("mks-subject-tabs");
+      const grid = document.getElementById("mks-papers-grid");
+      if (!clsContainer || !subContainer || !grid) return;
+
+      clsContainer.innerHTML = Object.keys(MKS_CLASS_SUBJECTS).map(c => {
+        const active = c === mksState.cls;
+        return `<button onclick="selectMksClass('${c}')" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition border ${active ? 'bg-gold text-obsidian border-gold' : 'bg-surface text-ivory border-white/10 hover:border-gold/50'}">${c}</button>`;
+      }).join("");
+
+      const subjects = MKS_CLASS_SUBJECTS[mksState.cls] || [];
+      if (!subjects.includes(mksState.subject)) mksState.subject = subjects[0];
+
+      subContainer.innerHTML = subjects.map(s => {
+        const active = s === mksState.subject;
+        return `<button onclick="selectMksSubject('${s}')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition border ${active ? 'bg-gold/20 text-gold border-gold' : 'bg-obsidian text-muted border-white/10 hover:text-ivory'}">${s}</button>`;
+      }).join("");
+
+      const liveMap = (MKS_LIVE_PAPERS[mksState.cls] && MKS_LIVE_PAPERS[mksState.cls][mksState.subject]) || {};
+      let cards = "";
+      for (let i = 1; i <= 10; i++) {
+        const num = String(i).padStart(2, "0");
+        const live = liveMap[i];
+        const title = live ? live.title : `${mksState.cls} ${mksState.subject} · Sample Paper ${num}`;
+        const type = live ? live.type : "MKS Special · Board Pattern";
+
+        cards += `
+          <div class="p-4 rounded-xl bg-surface border ${live ? 'border-gold/50' : 'border-white/10'} flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded ${live ? 'bg-gold/20 text-gold' : 'bg-white/5 text-muted'}">
+                  ${live ? 'LIVE PDF' : 'Paper ' + num}
+                </span>
+              </div>
+              <h4 class="text-sm font-semibold text-ivory leading-snug">${title}</h4>
+              <p class="text-[11px] text-muted mt-1">${type}</p>
+            </div>
+            ${live
+              ? `<button onclick="openMksPdf('${title.replace(/'/g, "\\'")}', '${live.link}')" class="w-full py-2 rounded-lg bg-gold text-obsidian text-xs font-semibold hover:opacity-90 transition">Open in Web Reader</button>`
+              : `<button disabled class="w-full py-2 rounded-lg bg-white/5 text-muted text-xs font-medium cursor-not-allowed">Coming Soon</button>`
+            }
+          </div>
+        `;
+      }
+      grid.innerHTML = cards;
+    }
+
+    function selectMksClass(c) {
+      mksState.cls = c;
+      mksState.subject = MKS_CLASS_SUBJECTS[c][0];
+      renderMksSpecials();
+    }
+
+    function selectMksSubject(s) {
+      mksState.subject = s;
+      renderMksSpecials();
+    }
+
+    function openMksPdf(title, link) {
+      document.getElementById("reader-title").textContent = title;
+      document.getElementById("reader-body").innerHTML = `<iframe src="${link}" class="w-full h-[650px] rounded-xl border gold-border bg-obsidian" allow="autoplay"></iframe>`;
+      navigate("reader");
+    }
+
     renderGuestPreviews();
     navigate('guest');
-    // === MKS SPECIALS (Class 6-12 -> Subject -> 10+ Sample Papers) ===
-const MKS_CLASS_SUBJECTS = {
-  "Class 12": ["Biology", "Physics", "Chemistry", "Mathematics", "English", "Physical Education"],
-  "Class 11": ["Biology", "Physics", "Chemistry", "Mathematics", "English", "Physical Education"],
-  "Class 10": ["Science", "Mathematics", "Social Science", "English", "Hindi"],
-  "Class 9":  ["Science", "Mathematics", "Social Science", "English", "Hindi"],
-  "Class 8":  ["Science", "Mathematics", "Social Science", "English", "Hindi", "Sanskrit"],
-  "Class 7":  ["Science", "Mathematics", "Social Science", "English", "Hindi", "Sanskrit"],
-  "Class 6":  ["Science", "Mathematics", "Social Science", "English", "Hindi", "Sanskrit"]
-};
-
-// Yahan apne Google Drive '/preview' links add karte jao
-const MKS_LIVE_PAPERS = {
-  "Class 12": {
-    "Biology": {
-      1: {
-        title: "Class 12 Biology MCQ Vault (MKS Special)",
-        type: "13 Chapters · 650 MCQs",
-        link: "https://drive.google.com/file/d/1ZK_7Of4zxh0nhigbzNTKwdMordvBLKw-/preview"
-      }
-      // Paper 2 add karne ke liye:
-      // 2: { title: "Biology Sample Paper 02", type: "Board Pattern", link: "DRIVE_PREVIEW_LINK" }
-    }
-  }
-};
-
-let mksState = { cls: "Class 12", subject: "Biology" };
-
-function renderMksSpecials() {
-  const clsContainer = document.getElementById("mks-class-tabs");
-  const subContainer = document.getElementById("mks-subject-tabs");
-  const grid = document.getElementById("mks-papers-grid");
-  if (!clsContainer || !subContainer || !grid) return;
-
-  // Classes 6-12
-  clsContainer.innerHTML = Object.keys(MKS_CLASS_SUBJECTS).map(c => {
-    const active = c === mksState.cls;
-    return `<button onclick="selectMksClass('${c}')" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition border ${active ? 'bg-gold text-obsidian border-gold' : 'bg-surface text-ivory border-white/10 hover:border-gold/50'}">${c}</button>`;
-  }).join("");
-
-  // Subjects
-  const subjects = MKS_CLASS_SUBJECTS[mksState.cls] || [];
-  if (!subjects.includes(mksState.subject)) mksState.subject = subjects[0];
-
-  subContainer.innerHTML = subjects.map(s => {
-    const active = s === mksState.subject;
-    return `<button onclick="selectMksSubject('${s}')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition border ${active ? 'bg-gold/20 text-gold border-gold' : 'bg-obsidian text-muted border-white/10 hover:text-ivory'}">${s}</button>`;
-  }).join("");
-
-  // 10 Sample Papers per Subject
-  const liveMap = (MKS_LIVE_PAPERS[mksState.cls] && MKS_LIVE_PAPERS[mksState.cls][mksState.subject]) || {};
-  let cards = "";
-  for (let i = 1; i <= 10; i++) {
-    const num = String(i).padStart(2, "0");
-    const live = liveMap[i];
-    const title = live ? live.title : `${mksState.cls} ${mksState.subject} · Sample Paper ${num}`;
-    const type = live ? live.type : "MKS Special · Board Pattern";
-
-    cards += `
-      <div class="p-4 rounded-xl bg-surface border ${live ? 'border-gold/50' : 'border-white/10'} flex flex-col justify-between gap-3">
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded ${live ? 'bg-gold/20 text-gold' : 'bg-white/5 text-muted'}">
-              ${live ? 'LIVE PDF' : 'Paper ' + num}
-            </span>
-          </div>
-          <h4 class="text-sm font-semibold text-ivory leading-snug">${title}</h4>
-          <p class="text-[11px] text-muted mt-1">${type}</p>
-        </div>
-        ${live
-          ? `<button onclick="openMksPdf('${title.replace(/'/g, "\\'")}', '${live.link}')" class="w-full py-2 rounded-lg bg-gold text-obsidian text-xs font-semibold hover:opacity-90 transition">Open in Web Reader</button>`
-          : `<button disabled class="w-full py-2 rounded-lg bg-white/5 text-muted text-xs font-medium cursor-not-allowed">Coming Soon</button>`
-        }
-      </div>
-    `;
-  }
-  grid.innerHTML = cards;
-}
-
-function selectMksClass(c) {
-  mksState.cls = c;
-  mksState.subject = MKS_CLASS_SUBJECTS[c][0];
-  renderMksSpecials();
-}
-
-function selectMksSubject(s) {
-  mksState.subject = s;
-  renderMksSpecials();
-}
-
-function openMksPdf(title, link) {
-  const titleEl = document.getElementById("reader-title");
-  const bodyEl = document.getElementById("reader-body");
-  if (titleEl && bodyEl && typeof navigate === "function") {
-    titleEl.textContent = title;
-    bodyEl.innerHTML = `<iframe src="${link}" class="w-full h-[650px] rounded-xl border gold-border bg-obsidian" allow="autoplay"></iframe>`;
-    navigate("reader");
-  } else {
-    window.open(link, "_blank");
-  }
-}
-
-// Automatically show panel when 'MKS Specials' tab is clicked
-function toggleMksSpecialsPanel(activeCategory) {
-  const panel = document.getElementById("mks-specials-panel");
-  if (!panel) return;
-  if (activeCategory === "MKS Specials") {
-    panel.classList.remove("hidden");
-    renderMksSpecials();
-  } else {
-    panel.classList.add("hidden");
-  }
-}
-
-// Initial render check
-document.addEventListener("DOMContentLoaded", () => {
-  renderMksSpecials();
-});
-
   </script>
 </body>
 </html>
