@@ -229,7 +229,7 @@
 
         <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto pb-3 mb-6"></div>
 
-        <!-- MKS Specials Panel: Class 6-12 -> Stream (11-12) -> Subject -> 10+ Sample Papers -->
+        <!-- MKS Specials Panel -->
         <div id="mks-specials-panel" class="hidden mb-10 p-5 sm:p-6 rounded-2xl bg-charcoal border gold-border">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
             <div>
@@ -870,38 +870,30 @@
       'Class 12': {
         'Biology': {
           1: {
-            title: 'Class 12 Biology MCQ Vault (MKS Special)',
-            type: '13 Chapters · 650 MCQs',
-            link: 'https://drive.google.com/file/d/1ZK_7Of4zxh0nhigbzNTKwdMordvBLKw-/preview'
-              const MKS_LIVE_PAPERS = {
-      '12-Biology-1': {
-        title: 'Sample Paper 1 (Class 12)',
-        type: 'MKS Special · Science · English',
-        link: 'https://drive.google.com/file/d/1ffYBKE_stpdFV-x6jqoLSMz41C0j0dQt/preview'
-      },
-      '12-Biology-2': {
-        title: 'Sample Paper 2 (Class 12)',
-        type: 'MKS Special · Science · English',
-        link: 'https://drive.google.com/file/d/1mCRgdhrc-UyPwq0ac61EEzvYz19e1NI6/preview'
-      },
-      '12-Biology-3': {
-        title: 'Sample Paper 3 (Class 12)',
-        type: 'MKS Special · Science · English',
-        link: 'https://drive.google.com/file/d/1aR2LoBFZ0SGK8Eumw1fS4iqw-69c1444/preview'
-      },
-      '12-Biology-4': {
-        title: 'Sample Paper 4 (Class 12)',
-        type: 'MKS Special · Science · English',
-        link: 'https://drive.google.com/file/d/1G5pnMtbZi8kKKTNOmCBn3euGPHD-WW7F/preview'
-      },
-      '12-Biology-5': {
-        title: 'Sample Paper 5 (Class 12)',
-        type: 'MKS Special · Science · English',
-        link: 'https://drive.google.com/file/d/1iZcCJR7h-aF4U-x2DcBJXVnRs5lk12vE/preview'
-      }
-    };
-
-          
+            title: 'Sample Paper 1 (Class 12)',
+            type: 'MKS Special · Science · English',
+            link: 'https://drive.google.com/file/d/1ffYBKE_stpdFV-x6jqoLSMz41C0j0dQt/preview'
+          },
+          2: {
+            title: 'Sample Paper 2 (Class 12)',
+            type: 'MKS Special · Science · English',
+            link: 'https://drive.google.com/file/d/1mCRgdhrc-UyPwq0ac61EEzvYz19e1NI6/preview'
+          },
+          3: {
+            title: 'Sample Paper 3 (Class 12)',
+            type: 'MKS Special · Science · English',
+            link: 'https://drive.google.com/file/d/1aR2LoBFZ0SGK8Eumw1fS4iqw-69c1444/preview'
+          },
+          4: {
+            title: 'Sample Paper 4 (Class 12)',
+            type: 'MKS Special · Science · English',
+            link: 'https://drive.google.com/file/d/1G5pnMtbZi8kKKTNOmCBn3euGPHD-WW7F/preview'
+          },
+          5: {
+            title: 'Sample Paper 5 (Class 12)',
+            type: 'MKS Special · Science · English',
+            link: 'https://drive.google.com/file/d/1iZcCJR7h-aF4U-x2DcBJXVnRs5lk12vE/preview'
+          }
         }
       }
     };
@@ -952,7 +944,7 @@
 
       subContainer.innerHTML = subjects.map(s => {
         const active = s === mksState.subject;
-        return `<button onclick="selectMksSubject('${s}')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition border ${active ? 'bg-gold/20 text-gold border-gold' : 'bg-obsidian text-muted border-white/10 hover:text-ivory'}">${s}</button>`;
+        return `<button onclick="selectMksSubject('${s}')" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition border ${active ? 'bg-gold/20 text-gold border-gold' : 'bg-obsidian text-muted border-white/10 hover:text-ivory'}">${s}</button>`;
       }).join('');
 
       const liveMap = (MKS_LIVE_PAPERS[mksState.cls] && MKS_LIVE_PAPERS[mksState.cls][mksState.subject]) || {};
