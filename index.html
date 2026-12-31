@@ -838,8 +838,25 @@
 
     // === MKS SPECIALS (Class 6-12 -> Subject -> 10+ Sample Papers) ===
     const MKS_CLASS_SUBJECTS = {
-      "Class 12": ["Biology", "Physics", "Chemistry", "Mathematics", "English", "Physical Education"],
-      "Class 11": ["Biology", "Physics", "Chemistry", "Mathematics", "English", "Physical Education"],
+          const MKS_STREAM_SUBJECTS = {
+      '11': {
+        'Science (PCB)': ['Biology', 'Physics', 'Chemistry', 'English', 'Physical Education'],
+        'Maths (PCM)': ['Mathematics', 'Physics', 'Chemistry', 'English', 'Computer Science'],
+        'Arts': ['History', 'Geography', 'Political Science', 'Economics', 'English', 'Hindi']
+      },
+      '12': {
+        'Science (PCB)': ['Biology', 'Physics', 'Chemistry', 'English', 'Physical Education'],
+        'Maths (PCM)': ['Mathematics', 'Physics', 'Chemistry', 'English', 'Computer Science'],
+        'Arts': ['History', 'Geography', 'Political Science', 'Economics', 'English', 'Hindi']
+      }
+    };
+
+    const mksState = {
+      cls: '12',
+      stream: 'Science (PCB)',
+      subject: 'Biology'
+    };
+
       "Class 10": ["Science", "Mathematics", "Social Science", "English", "Hindi"],
       "Class 9":  ["Science", "Mathematics", "Social Science", "English", "Hindi"],
       "Class 8":  ["Science", "Mathematics", "Social Science", "English", "Hindi", "Sanskrit"],
@@ -915,9 +932,16 @@
       grid.innerHTML = cards;
     }
 
-    function selectMksClass(c) {
+        function selectMksClass(c) {
       mksState.cls = c;
-      mksState.subject = MKS_CLASS_SUBJECTS[c][0];
+      mksState.stream = Object.keys(MKS_STREAM_SUBJECTS[c])[0];
+      mksState.subject = MKS_STREAM_SUBJECTS[c][mksState.stream][0];
+      renderMksSpecials();
+    }
+
+    function selectMksStream(st) {
+      mksState.stream = st;
+      mksState.subject = MKS_STREAM_SUBJECTS[mksState.cls][st][0];
       renderMksSpecials();
     }
 
@@ -925,6 +949,7 @@
       mksState.subject = s;
       renderMksSpecials();
     }
+
     function getDriveDownloadUrl(previewUrl) {
       const match = previewUrl.match(/\/d\/([a-zA-Z0-9_-]+)/);
       return match ? `https://drive.google.com/uc?export=download&id=${match[1]}` : previewUrl;
