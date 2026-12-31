@@ -1,23 +1,36 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
+  <meta name="google-site-verification" content="HuuQUTYwgE0a7RRMyYA754uXLO617tXee7ti-jCFTok" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MKS Publications — Books, Sample Papers & MKS Specials</title>
-  <meta name="description" content="Official platform of MKS Publications. Explore books by Devendra Verma, MKS Specials, and Class 6–12 Sample Papers." />
+  <title>MKS Publications | Official Book Depot & Study Vault</title>
+  <meta name="description" content="MKS Publications — Official digital publishing house and curated Book Depot featuring Class 11 & 12 Academic Guides, NEET/JEE MCQ Vaults, Self-Help & Philosophy, and Poetry & Fiction." />
+  <meta property="og:title" content="MKS Publications | Official Book Depot" />
+  <meta property="og:description" content="Curated original books, board & NEET high-yield guides, and verified MKS editions." />
+  <meta property="og:type" content="website" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           colors: {
-            obsidian: '#0A0A0B',
-            charcoal: '#121215',
-            surface: '#18181C',
+            obsidian: '#070709',
+            charcoal: '#111115',
+            surface: '#16161C',
             gold: '#D4AF37',
-            goldLight: '#F3E5AB',
-            goldDark: '#AA8220',
+            goldlight: '#E8CC6C',
+            ivory: '#F8F8F5',
+            muted: '#9CA3AF'
+          },
+          fontFamily: {
+            serif: ['Cinzel', 'serif'],
+            sans: ['Inter', 'sans-serif']
           }
         }
       }
@@ -25,507 +38,955 @@
   </script>
   <style>
     body {
-      background-color: #0A0A0B;
-      color: #F4F4F5;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #070709;
+      color: #F8F8F5;
+      font-family: 'Inter', sans-serif;
     }
-    .gold-gradient-text {
-      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA8220 100%);
+    .gold-gradient {
+      background: linear-gradient(135deg, #D4AF37 0%, #F3DC89 50%, #B88E24 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .protected-reader {
+    .gold-border {
+      border-color: rgba(212, 175, 55, 0.25);
+    }
+    .gold-glow:hover {
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.18);
+    }
+    .no-select {
       user-select: none;
       -webkit-user-select: none;
-      -moz-user-select: none;
     }
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #0A0A0B; }
-    ::-webkit-scrollbar-thumb { background: #2A2A30; border-radius: 4px; }
+    .watermark-bg {
+      background-image: repeating-linear-gradient(
+        -30deg,
+        rgba(212, 175, 55, 0.04) 0px,
+        rgba(212, 175, 55, 0.04) 1px,
+        transparent 1px,
+        transparent 80px
+      );
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #070709; }
+    ::-webkit-scrollbar-thumb { background: #2A2A34; border-radius: 3px; }
     ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col selection:bg-gold selection:text-obsidian">
 
-  <!-- Navbar -->
-  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-zinc-800/80">
+  <!-- Reusable SVG Logo Definition -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden">
+    <symbol id="mks-logo" viewBox="0 0 120 100">
+      <path d="M12 24 C28 16, 46 20, 60 32 C74 20, 92 16, 108 24 L108 74 C92 66, 74 70, 60 80 C46 70, 28 66, 12 74 Z" fill="none" stroke="#D4AF37" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M20 28 C32 22, 46 25, 56 35 L56 71 C46 63, 32 60, 20 66 Z" fill="none" stroke="#D4AF37" stroke-width="1.6" opacity="0.65"/>
+      <path d="M100 28 C88 22, 74 25, 64 35 L64 71 C74 63, 88 60, 100 66 Z" fill="none" stroke="#D4AF37" stroke-width="1.6" opacity="0.65"/>
+      <text x="27" y="57" fill="#D4AF37" font-family="Cinzel, serif" font-weight="700" font-size="22">M</text>
+      <text x="74" y="57" fill="#D4AF37" font-family="Cinzel, serif" font-weight="700" font-size="22">S</text>
+      <text x="51" y="55" fill="#F3DC89" font-family="Cinzel, serif" font-weight="700" font-size="20">K</text>
+      <path d="M60 66 L54 79 L60 92 L66 79 Z" fill="#D4AF37"/>
+      <circle cx="60" cy="79" r="1.8" fill="#070709"/>
+      <line x1="60" y1="81" x2="60" y2="91" stroke="#070709" stroke-width="1.4"/>
+    </symbol>
+  </svg>
+
+  <!-- Sticky Top Navbar -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <!-- Brand Logo (Book & Nib Monogram) -->
-      <button onclick="switchTab('home')" class="flex items-center gap-3 text-left group">
-        <div class="w-10 h-10 rounded-lg bg-charcoal border border-gold/40 flex items-center justify-center group-hover:border-gold transition">
-          <svg class="w-6 h-6 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-            <path d="M12 7l2 4-2 4-2-4 2-4z"></path>
-          </svg>
-        </div>
-        <div>
-          <span class="block text-sm font-bold tracking-widest uppercase gold-gradient-text">MKS Publications</span>
-          <span class="block text-[10px] text-zinc-500 tracking-wider uppercase">Depot • Academics • Studios</span>
+      <button onclick="navigate('guest')" class="flex items-center gap-3 group">
+        <svg class="w-10 h-9 transition-transform group-hover:scale-105"><use href="#mks-logo"/></svg>
+        <div class="text-left leading-tight">
+          <div class="font-serif text-base sm:text-lg font-bold tracking-wider gold-gradient">MKS PUBLICATIONS</div>
+          <div class="text-[10px] tracking-[0.22em] text-muted uppercase">Official Book Depot</div>
         </div>
       </button>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
-        <button onclick="switchTab('home')" class="nav-btn text-gold hover:text-goldLight transition" data-tab="home">Home</button>
-        <button onclick="switchTab('depot')" class="nav-btn text-zinc-400 hover:text-white transition" data-tab="depot">Book Depot</button>
-        <button onclick="switchTab('papers')" class="nav-btn text-zinc-400 hover:text-white transition" data-tab="papers">Sample Papers</button>
-        <button onclick="switchTab('specials')" class="nav-btn text-zinc-400 hover:text-white transition" data-tab="specials">MKS Specials</button>
-        <button onclick="switchTab('publish')" class="nav-btn text-zinc-400 hover:text-white transition" data-tab="publish">Publish With Us</button>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-gray-300">
+        <button onclick="requireAuth('depot')" class="hover:text-gold transition">Book Depot</button>
+        <button onclick="navigate('publish')" class="hover:text-gold transition">Publish With Us</button>
+        <button onclick="navigate('verify')" class="hover:text-gold transition">Verify Edition</button>
+        <button onclick="requireAuth('library')" class="hover:text-gold transition">My Library</button>
       </nav>
 
-      <!-- Auth / User Status -->
       <div class="flex items-center gap-3">
-        <div id="user-badge" class="hidden items-center gap-2 bg-charcoal border border-zinc-800 px-3 py-1.5 rounded-full text-xs">
-          <span id="crown-icon" class="hidden text-gold">👑</span>
-          <span id="display-username" class="text-zinc-200 font-medium">User</span>
-          <button onclick="logoutUser()" class="text-zinc-500 hover:text-red-400 ml-1" title="Logout">✕</button>
-        </div>
-        <button id="login-btn" onclick="openAuthModal()" class="px-4 py-1.5 rounded-full bg-gold/10 border border-gold/50 text-gold text-xs font-semibold hover:bg-gold hover:text-black transition">
-          Login / Join
+        <span id="user-badge" class="hidden sm:inline-flex items-center gap-1.5 text-xs px-3 py-1 rounded-full bg-white/5 text-ivory border border-white/10">
+          <i id="user-crown-icon" data-lucide="crown" class="w-3.5 h-3.5 text-gold hidden"></i>
+          <span id="user-badge-text">Member</span>
+        </span>
+        <button id="upgrade-btn" onclick="openPremiumModal()" class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border gold-border text-gold hover:bg-gold/10 transition">
+          <i data-lucide="crown" class="w-3.5 h-3.5"></i> Go Premium ($1)
+        </button>
+
+        <button id="auth-btn" onclick="openAuthModal()" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-gold text-obsidian hover:bg-goldlight transition">
+          Login / Sign Up
         </button>
       </div>
     </div>
 
-    <!-- Mobile Navigation -->
-    <div class="md:hidden flex items-center gap-4 overflow-x-auto px-4 py-2 border-t border-zinc-800/60 text-xs font-medium bg-charcoal/80">
-      <button onclick="switchTab('home')" class="nav-btn shrink-0 text-gold" data-tab="home">Home</button>
-      <button onclick="switchTab('depot')" class="nav-btn shrink-0 text-zinc-400" data-tab="depot">Book Depot</button>
-      <button onclick="switchTab('papers')" class="nav-btn shrink-0 text-zinc-400" data-tab="papers">Sample Papers</button>
-      <button onclick="switchTab('specials')" class="nav-btn shrink-0 text-zinc-400" data-tab="specials">MKS Specials</button>
-      <button onclick="switchTab('publish')" class="nav-btn shrink-0 text-zinc-400" data-tab="publish">Publish</button>
+    <!-- Page Sequence Switcher Bar -->
+    <div class="border-t border-white/5 bg-charcoal/80 overflow-x-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 text-xs whitespace-nowrap">
+        <span class="text-muted mr-2 uppercase tracking-wider text-[10px]">Pages:</span>
+        <button onclick="navigate('guest')" data-nav="guest" class="seq-btn px-3 py-1 rounded-md border border-transparent hover:border-gold/40">01 Guest</button>
+        <button onclick="navigate('login')" data-nav="login" class="seq-btn px-3 py-1 rounded-md border border-transparent hover:border-gold/40">02 Login</button>
+        <button onclick="requireAuth('depot')" data-nav="depot" class="seq-btn px-3 py-1 rounded-md border border-transparent hover:border-gold/40">03 Depot</button>
+        <button onclick="requireAuth('details')" data-nav="details" class="seq-btn px-3 py-1 rounded-md border border-transparent hover:border-gold/40">04 Details</button>
+        <button onclick="requireAuth('reader')" data-nav="reader" class="seq-btn px-3 py-1 rounded-md border border-transparent hover:border-gold/40">05 Reader</button>
+        <button onclick="requireAuth('library')" data-nav="library" class="seq-btn px-3 py-1 rounded-md border border-transparent hover:border-gold/40">06 Library</button>
+        <button onclick="navigate('publish')" data-nav="publish" class="seq-btn px-3 py-1 rounded-md border border-transparent hover:border-gold/40">07 Publish</button>
+        <button onclick="navigate('verify')" data-nav="verify" class="seq-btn px-3 py-1 rounded-md border border-transparent hover:border-gold/40">08 Verify</button>
+      </div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
+  <main class="flex-1">
 
-    <!-- Guest Mode Banner -->
-    <div id="guest-banner" class="mb-8 rounded-xl bg-charcoal border border-gold/25 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div>
-        <span class="text-[11px] uppercase tracking-wider text-gold font-semibold">Guest Preview Mode</span>
-        <p class="text-sm text-zinc-300 mt-0.5">Browse freely. Sign up to unlock full PDF downloads, Sample Papers, and your reader library.</p>
-      </div>
-      <button onclick="openAuthModal()" class="shrink-0 px-4 py-2 rounded-lg bg-gold text-black font-semibold text-xs hover:bg-goldLight transition">
-        Sign In Free
-      </button>
-    </div>
-
-    <!-- HOME TAB -->
-    <section id="tab-home" class="tab-section space-y-12">
-      <div class="rounded-2xl bg-gradient-to-br from-charcoal via-obsidian to-charcoal border border-zinc-800 p-8 sm:p-12">
-        <span class="inline-block px-3 py-1 rounded-full bg-gold/10 border border-gold/30 text-gold text-xs font-medium mb-5">
-          Academic Session 2026–27
-        </span>
-        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white max-w-3xl leading-tight">
-          Curated Books & High-Yield <span class="gold-gradient-text">Study Archives</span>
+    <!-- 01: GUEST LANDING PAGE -->
+    <section id="page-guest" class="page-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24 text-center">
+        <div class="flex justify-center mb-6">
+          <svg class="w-24 h-20"><use href="#mks-logo"/></svg>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight max-w-4xl mx-auto leading-tight">
+          Curated Books &amp; High-Yield Guides by <span class="gold-gradient">MKS Publications</span>
         </h1>
-        <p class="text-zinc-400 mt-4 max-w-2xl text-sm sm:text-base leading-relaxed">
-          Official hub for works by Devendra Verma and MKS-published authors, alongside Class 6–12 sample papers, MCQ vaults, and protected digital reading.
+        <p class="mt-5 text-muted max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+          An exclusive digital publishing house featuring works authored by Devendra Verma and officially published MKS authors. Sign in to unlock the full Book Depot, previews, and MKS Premium Web Reader.
         </p>
-        <div class="flex flex-wrap gap-3 mt-8">
-          <button onclick="switchTab('depot')" class="px-5 py-2.5 rounded-lg bg-gold text-black text-sm font-semibold hover:bg-goldLight transition">
-            Explore Book Depot
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <button onclick="requireAuth('depot')" class="px-7 py-3.5 rounded-xl bg-gold text-obsidian font-semibold text-sm hover:bg-goldlight transition flex items-center gap-2">
+            <i data-lucide="book-open" class="w-4 h-4"></i> Explore Book Depot
           </button>
-          <button onclick="switchTab('papers')" class="px-5 py-2.5 rounded-lg bg-surface border border-zinc-700 text-zinc-200 text-sm font-medium hover:border-gold/50 transition">
-            Class 6–12 Sample Papers
+          <button onclick="navigate('publish')" class="px-7 py-3.5 rounded-xl border gold-border text-ivory text-sm hover:bg-white/5 transition flex items-center gap-2">
+            <i data-lucide="feather" class="w-4 h-4 text-gold"></i> Publish With Us
           </button>
         </div>
-      </div>
 
-      <!-- Featured $1 MKS Premium Card -->
-      <div class="rounded-2xl bg-charcoal border border-gold/40 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div class="space-y-2">
-          <div class="flex items-center gap-2">
-            <span class="text-lg">👑</span>
-            <h2 class="text-xl font-bold gold-gradient-text">MKS Premium — $1 / Tier</h2>
+        <div class="mt-16 text-left">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="font-serif text-xl sm:text-2xl font-semibold">Featured Editions <span class="text-xs font-sans text-gold ml-2 uppercase tracking-wider">Login to Unlock</span></h2>
           </div>
-          <p class="text-sm text-zinc-300 max-w-2xl">
-            Get a verified crown badge next to your username, local watermarked PDF downloads, priority publishing access, and exclusive promotional reel features.
-          </p>
+          <div id="guest-preview-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
         </div>
-        <button onclick="activatePremiumDemo()" class="shrink-0 px-6 py-2.5 rounded-lg bg-gold text-black text-sm font-bold hover:bg-goldLight transition">
-          Upgrade to Premium
-        </button>
       </div>
     </section>
 
-    <!-- BOOK DEPOT TAB -->
-    <section id="tab-depot" class="tab-section hidden space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 class="text-2xl font-bold text-white">MKS Book Depot</h2>
-          <p class="text-sm text-zinc-400">Exclusively featuring Devendra Verma & MKS-published editions.</p>
-        </div>
-        <div class="flex gap-2">
-          <button onclick="filterBooks('all')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-gold text-black" data-filter="all">All</button>
-          <button onclick="filterBooks('English')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-surface text-zinc-300 border border-zinc-800" data-filter="English">English</button>
-          <button onclick="filterBooks('Hindi')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-surface text-zinc-300 border border-zinc-800" data-filter="Hindi">Hindi</button>
-        </div>
-      </div>
+    <!-- 02: LOGIN / GATEKEEPER PAGE (REAL FIREBASE AUTH) -->
+    <section id="page-login" class="page-section hidden">
+      <div class="max-w-md mx-auto px-4 py-16">
+        <div class="bg-charcoal border gold-border rounded-2xl p-8 text-center">
+          <svg class="w-16 h-14 mx-auto mb-4"><use href="#mks-logo"/></svg>
+          <h2 id="auth-page-title" class="font-serif text-2xl font-bold gold-gradient">Member Access</h2>
+          <p class="text-muted text-xs mt-2">Sign in with Google or your Email &amp; Password to unlock MKS Book Depot and the Premium Web Reader.</p>
 
-      <div id="books-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-    </section>
-
-    <!-- SAMPLE PAPERS TAB -->
-    <section id="tab-papers" class="tab-section hidden space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 class="text-2xl font-bold text-white">Sample Papers (Classes 6–12)</h2>
-          <p class="text-sm text-zinc-400">Session 2026–27 subject grids including Science, Arts & Mathematics streams.</p>
-        </div>
-        <select id="class-selector" onchange="renderSamplePapers()" class="bg-charcoal border border-zinc-700 text-zinc-200 text-sm rounded-lg px-4 py-2 outline-none focus:border-gold">
-          <option value="12">Class 12 (Science / Arts / Maths)</option>
-          <option value="11">Class 11 (Science / Arts / Maths)</option>
-          <option value="10">Class 10</option>
-          <option value="9">Class 9</option>
-          <option value="8">Class 8</option>
-          <option value="7">Class 7</option>
-          <option value="6">Class 6</option>
-        </select>
-      </div>
-
-      <div id="papers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-    </section>
-
-    <!-- MKS SPECIALS TAB -->
-    <section id="tab-specials" class="tab-section hidden space-y-6">
-      <div>
-        <h2 class="text-2xl font-bold gold-gradient-text">MKS Specials</h2>
-        <p class="text-sm text-zinc-400">High-yield guides, MCQ vaults, and flagship releases.</p>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="rounded-xl bg-charcoal border border-gold/30 p-6 space-y-3">
-          <span class="text-[11px] uppercase tracking-wider text-gold font-semibold">Featured Vault</span>
-          <h3 class="text-lg font-bold text-white">Class 12 Biology MCQ Vault (2026–27)</h3>
-          <p class="text-sm text-zinc-400">Chapter-wise high-yield MCQs crafted for CBSE Boards and NEET-UG prep.</p>
-          <button onclick="openReader('Class 12 Biology MCQ Vault', 'Protected Vault Preview:\n\n1. Sexual Reproduction in Flowering Plants — Double fertilization results in the formation of Zygote (2n) and Primary Endosperm Nucleus (3n).\n2. Human Reproduction — Spermiogenesis is the transformation of spermatids into spermatozoa.\n\nLogin to download the full watermarked PDF pack.')" class="mt-2 px-4 py-2 rounded-lg bg-gold/10 border border-gold/50 text-gold text-xs font-semibold hover:bg-gold hover:text-black transition">
-            Open Protected Preview
+          <button onclick="loginWithGoogle()" class="mt-6 w-full py-3 rounded-xl bg-ivory text-obsidian font-semibold text-sm flex items-center justify-center gap-2 hover:bg-white transition">
+            <i data-lucide="globe" class="w-4 h-4"></i> Continue with Google
           </button>
-        </div>
 
-        <div class="rounded-xl bg-charcoal border border-zinc-800 p-6 space-y-3">
-          <span class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Physics Guide</span>
-          <h3 class="text-lg font-bold text-white">Class 12 Physics 14-Chapter High-Yield Guide</h3>
-          <p class="text-sm text-zinc-400">Complete concise revision formulas, derivations, and numerical frameworks.</p>
-          <button onclick="openReader('Class 12 Physics High-Yield Guide', 'Protected Preview:\n\nAll 14 Chapters included: Electrostatics, Current Electricity, Magnetism, EMI, AC, Ray & Wave Optics, Dual Nature, Atoms, Nuclei, and Semiconductors.\n\nSign in for full PDF access.')" class="mt-2 px-4 py-2 rounded-lg bg-surface border border-zinc-700 text-zinc-200 text-xs font-semibold hover:border-gold transition">
-            Open Protected Preview
+          <div class="my-5 flex items-center gap-3 text-xs text-muted">
+            <div class="h-px flex-1 bg-white/10"></div>
+            OR
+            <div class="h-px flex-1 bg-white/10"></div>
+          </div>
+
+          <form onsubmit="handleEmailAuth(event)" class="space-y-3 text-left">
+            <input id="login-name" type="text" placeholder="Your Name (for Sign Up)" class="hidden w-full px-4 py-2.5 rounded-lg bg-obsidian border border-white/10 text-sm focus:border-gold outline-none" />
+            <input id="login-email" required type="email" placeholder="Email Address" class="w-full px-4 py-2.5 rounded-lg bg-obsidian border border-white/10 text-sm focus:border-gold outline-none" />
+            <input id="login-password" required minlength="6" type="password" placeholder="Password (min 6 characters)" class="w-full px-4 py-2.5 rounded-lg bg-obsidian border border-white/10 text-sm focus:border-gold outline-none" />
+            <p id="auth-error" class="hidden text-xs text-red-400 pt-1"></p>
+            <button id="auth-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-gold text-obsidian font-semibold text-sm hover:bg-goldlight transition">
+              Sign In
+            </button>
+          </form>
+
+          <button onclick="toggleAuthMode()" id="auth-toggle-btn" class="mt-4 text-xs text-gold hover:underline">
+            New here? Create an account (Sign Up)
           </button>
         </div>
       </div>
     </section>
 
-    <!-- PUBLISH TAB -->
-    <section id="tab-publish" class="tab-section hidden max-w-2xl space-y-6">
-      <div>
-        <h2 class="text-2xl font-bold text-white">Publish With MKS Publications</h2>
-        <p class="text-sm text-zinc-400">All author inquiries are reviewed directly by the owner before publishing.</p>
+    <!-- 03: MKS BOOK DEPOT -->
+    <section id="page-depot" class="page-section hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <h1 class="font-serif text-3xl font-bold gold-gradient">MKS Book Depot</h1>
+            <p class="text-sm text-muted mt-1">Only books authored by Devendra Verma or officially published under MKS Publications.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="inline-flex bg-charcoal border border-white/10 rounded-lg p-1 text-xs">
+              <button onclick="setLanguage('All')" data-lang="All" class="lang-btn px-3 py-1.5 rounded-md bg-gold text-obsidian font-semibold">All</button>
+              <button onclick="setLanguage('Hindi')" data-lang="Hindi" class="lang-btn px-3 py-1.5 rounded-md text-muted hover:text-ivory">Hindi</button>
+              <button onclick="setLanguage('English')" data-lang="English" class="lang-btn px-3 py-1.5 rounded-md text-muted hover:text-ivory">English</button>
+            </div>
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3 top-2.5"></i>
+              <input id="search-input" oninput="renderDepot()" type="text" placeholder="Search title or author..." class="pl-9 pr-4 py-2 rounded-lg bg-charcoal border border-white/10 text-xs focus:border-gold outline-none w-52" />
+            </div>
+          </div>
+        </div>
+
+        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto pb-3 mb-6"></div>
+
+        <!-- MKS Specials Panel: Class 6-12 -> Subject -> 10+ Sample Papers -->
+        <div id="mks-specials-panel" class="hidden mb-10 p-5 sm:p-6 rounded-2xl bg-charcoal border gold-border">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div>
+              <h2 class="font-serif text-xl sm:text-2xl gold-gradient font-semibold">MKS Specials · Sample Papers Vault</h2>
+              <p class="text-xs sm:text-sm text-muted mt-1">Select Class (6–12) → Subject → Paper (10+ per subject)</p>
+            </div>
+            <span class="text-xs px-3 py-1 rounded-full bg-gold/10 text-gold border gold-border">Class 6–12</span>
+          </div>
+
+          <div class="mb-4">
+            <p class="text-[11px] uppercase tracking-wider text-muted mb-2">1. Select Class</p>
+            <div id="mks-class-tabs" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="mb-6">
+            <p class="text-[11px] uppercase tracking-wider text-muted mb-2">2. Select Subject</p>
+            <div id="mks-subject-tabs" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div>
+            <p class="text-[11px] uppercase tracking-wider text-muted mb-3">3. Sample Papers</p>
+            <div id="mks-papers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </div>
+        </div>
+
+        <div id="depot-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
       </div>
-      <form onsubmit="submitInquiry(event)" class="rounded-xl bg-charcoal border border-zinc-800 p-6 space-y-4">
-        <div>
-          <label class="block text-xs text-zinc-400 mb-1">Full Name / Pen Name</label>
-          <input type="text" required placeholder="e.g., Devendra Verma" class="w-full rounded-lg bg-obsidian border border-zinc-800 px-3 py-2 text-sm text-white outline-none focus:border-gold" />
-        </div>
-        <div>
-          <label class="block text-xs text-zinc-400 mb-1">Book / Manuscript Title</label>
-          <input type="text" required placeholder="Enter your book title" class="w-full rounded-lg bg-obsidian border border-zinc-800 px-3 py-2 text-sm text-white outline-none focus:border-gold" />
-        </div>
-        <div>
-          <label class="block text-xs text-zinc-400 mb-1">Category & Language</label>
-          <select class="w-full rounded-lg bg-obsidian border border-zinc-800 px-3 py-2 text-sm text-white outline-none focus:border-gold">
-            <option>Academic / Guide (English)</option>
-            <option>Academic / Guide (Hindi)</option>
-            <option>Self-Help / Philosophy</option>
-            <option>Poetry / Fiction</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs text-zinc-400 mb-1">Brief Pitch</label>
-          <textarea rows="3" required placeholder="Share page count, target readers, and contact email/WhatsApp." class="w-full rounded-lg bg-obsidian border border-zinc-800 px-3 py-2 text-sm text-white outline-none focus:border-gold"></textarea>
-        </div>
-        <button type="submit" class="w-full py-2.5 rounded-lg bg-gold text-black font-semibold text-sm hover:bg-goldLight transition">
-          Submit Inquiry to Owner
-        </button>
-        <p id="inquiry-status" class="text-xs text-emerald-400 hidden">✅ Inquiry recorded! Owner approval team will reach out shortly.</p>
-      </form>
     </section>
 
+    <!-- 04: BOOK DETAILS & ACCESS OPTIONS -->
+    <section id="page-details" class="page-section hidden">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+        <button onclick="navigate('depot')" class="text-xs text-muted hover:text-gold flex items-center gap-1 mb-6">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Book Depot
+        </button>
+        <div id="details-container" class="bg-charcoal border gold-border rounded-2xl p-6 sm:p-10 grid md:grid-cols-3 gap-8"></div>
+      </div>
+    </section>
+
+    <!-- 05: PREMIUM IN-WEB READER -->
+    <section id="page-reader" class="page-section hidden">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">MKS Premium Web Reader · Protected Mode</span>
+            <h2 id="reader-title" class="font-serif text-xl font-bold">Class 12 Physics High-Yield Guide</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="alert('Page bookmarked to My Library!')" class="px-3 py-1.5 rounded-lg border gold-border text-xs hover:bg-gold/10 flex items-center gap-1.5">
+              <i data-lucide="bookmark" class="w-3.5 h-3.5 text-gold"></i> Bookmark
+            </button>
+            <button onclick="navigate('depot')" class="px-3 py-1.5 rounded-lg bg-white/10 text-xs hover:bg-white/20">Close Reader</button>
+          </div>
+        </div>
+        <div class="no-select watermark-bg bg-charcoal border gold-border rounded-2xl p-4 sm:p-6 min-h-[420px] flex flex-col justify-between relative overflow-hidden">
+          <div class="text-xs text-gold/70 uppercase tracking-widest mb-4">MKS Protected Viewer</div>
+          <div id="reader-body" class="text-sm sm:text-base text-gray-200 leading-8 space-y-4">
+            <p><strong>Key Concept:</strong> Every MKS Publications guide is structured to eliminate repetition and highlight exact board-pattern scoring points.</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-muted">
+            <span>MKS Secure View</span>
+            <div class="w-40 h-1.5 bg-white/10 rounded-full overflow-hidden"><div class="w-full h-full bg-gold/60"></div></div>
+            <span>Verified Edition</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06: MY LIBRARY -->
+    <section id="page-library" class="page-section hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <div>
+            <h1 class="font-serif text-3xl font-bold gold-gradient">My Library</h1>
+            <p class="text-sm text-muted mt-1">Your unlocked books, watermarked PDF downloads, and saved reading list.</p>
+          </div>
+          <button onclick="navigate('depot')" class="px-4 py-2 rounded-lg border gold-border text-xs text-gold hover:bg-gold/10">+ Browse More Books</button>
+        </div>
+        <div id="library-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 07: PUBLISH WITH US -->
+    <section id="page-publish" class="page-section hidden">
+      <div class="max-w-2xl mx-auto px-4 sm:px-6 py-12">
+        <div class="bg-charcoal border gold-border rounded-2xl p-8">
+          <div class="text-center mb-6">
+            <i data-lucide="feather" class="w-8 h-8 text-gold mx-auto mb-2"></i>
+            <h1 class="font-serif text-2xl sm:text-3xl font-bold gold-gradient">Publish With MKS Publications</h1>
+            <p class="text-xs text-muted mt-2">Authors submit inquiries here. After review and personal discussion, the MKS Publications team officially publishes approved works to the Book Depot.</p>
+          </div>
+          <form onsubmit="submitInquiry(event)" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <input required type="text" placeholder="Author Full Name" class="px-4 py-2.5 rounded-lg bg-obsidian border border-white/10 text-sm focus:border-gold outline-none" />
+              <input required type="tel" placeholder="WhatsApp / Phone Number" class="px-4 py-2.5 rounded-lg bg-obsidian border border-white/10 text-sm focus:border-gold outline-none" />
+            </div>
+            <input required type="email" placeholder="Email Address" class="w-full px-4 py-2.5 rounded-lg bg-obsidian border border-white/10 text-sm focus:border-gold outline-none" />
+            <input required type="text" placeholder="Proposed Book Title" class="w-full px-4 py-2.5 rounded-lg bg-obsidian border border-white/10 text-sm focus:border-gold outline-none" />
+            <div class="grid sm:grid-cols-2 gap-4">
+              <select class="px-4 py-2.5 rounded-lg bg-obsidian border border-white/10 text-sm focus:border-gold outline-none text-gray-300">
+                <option>Academic Guides (Class 11 &amp; 12)</option>
+                <option>NEET, JEE &amp; Other Competitions</option>
+                <option>Self-Help &amp; Philosophy</option>
+                <option>Poetry &amp; Fiction</option>
+              </select>
+              <select class="px-4 py-2.5 rounded-lg bg-obsidian border border-white/10 text-sm focus:border-gold outline-none text-gray-300">
+                <option>English Edition</option>
+                <option>Hindi Edition</option>
+                <option>Bilingual</option>
+              </select>
+            </div>
+            <textarea required rows="4" placeholder="Short summary of your manuscript..." class="w-full px-4 py-2.5 rounded-lg bg-obsidian border border-white/10 text-sm focus:border-gold outline-none"></textarea>
+            <button type="submit" class="w-full py-3 rounded-xl bg-gold text-obsidian font-semibold text-sm hover:bg-goldlight transition">
+              Submit Publishing Inquiry
+            </button>
+          </form>
+          <div id="inquiry-success" class="hidden mt-4 p-4 rounded-xl bg-gold/10 border gold-border text-xs text-gold text-center">
+            Request received! Reference ID: <strong id="inquiry-ref">MKS-2026-084</strong>. Our editorial team will contact you shortly.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08: VERIFY MKS EDITION -->
+    <section id="page-verify" class="page-section hidden">
+      <div class="max-w-xl mx-auto px-4 sm:px-6 py-16 text-center">
+        <div class="bg-charcoal border gold-border rounded-2xl p-8 sm:p-10">
+          <svg class="w-16 h-14 mx-auto mb-3"><use href="#mks-logo"/></svg>
+          <h1 class="font-serif text-2xl sm:text-3xl font-bold gold-gradient">Verify MKS Edition</h1>
+          <p class="text-xs text-muted mt-2 mb-6">Enter the Edition Code or ISBN printed on your book to confirm it is an authentic MKS Publications release.</p>
+          <div class="flex gap-2">
+            <input id="verify-input" type="text" placeholder="e.g. MKS-PHY-12-2027" class="flex-1 px-4 py-2.5 rounded-lg bg-obsidian border border-white/10 text-sm focus:border-gold outline-none uppercase" />
+            <button onclick="verifyCode()" class="px-5 py-2.5 rounded-lg bg-gold text-obsidian font-semibold text-sm hover:bg-goldlight transition">Verify</button>
+          </div>
+          <div id="verify-result" class="mt-5 text-xs"></div>
+        </div>
+      </div>
+    </section>
   </main>
+  <!-- $1 PREMIUM MEMBERSHIP MODAL -->
+  <div id="premium-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-charcoal border gold-border rounded-2xl max-w-md w-full p-6 sm:p-8 relative">
+      <button onclick="closePremiumModal()" class="absolute top-4 right-4 text-muted hover:text-ivory">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 rounded-full bg-gold/15 border gold-border flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="crown" class="w-6 h-6 text-gold"></i>
+        </div>
+        <h3 class="font-serif text-2xl font-bold gold-gradient">MKS Premium</h3>
+        <p class="text-xs text-muted mt-1">Upgrade your account &amp; unlock exclusive publishing perks</p>
+        <div class="mt-4 inline-flex items-baseline gap-1">
+          <span class="text-3xl font-bold text-ivory">$1</span>
+          <span class="text-xs text-muted">/ USD (approx. ₹85–90)</span>
+        </div>
+      </div>
+
+      <ul class="space-y-3 text-xs text-gray-200 mb-6">
+        <li class="flex items-start gap-2.5">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i>
+          <span><strong>Free Local Books PDFs:</strong> Download curated local books PDFs sourced &amp; hosted via Google Drive for free.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i>
+          <span><strong>Free Book Publish:</strong> Publish your manuscript officially under MKS Publications at zero publishing fee.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i>
+          <span><strong>2 Free Advertising Reels:</strong> MKS Productions will create 2 promotional reels for your book.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i>
+          <span><strong>Crown Badge:</strong> Exclusive Gold Crown displayed next to your username across the site.</span>
+        </li>
+      </ul>
+
+      <button onclick="activatePremiumDemo()" class="w-full py-3 rounded-xl bg-gold text-obsidian font-semibold text-sm hover:bg-goldlight transition">
+        Upgrade to Premium — $1
+      </button>
+      <p class="text-[10px] text-center text-muted mt-3">Note: Connect Razorpay/PayPal link in <code>activatePremiumDemo()</code> for live payments.</p>
+    </div>
+  </div>
 
   <!-- Footer -->
-  <footer class="border-t border-zinc-800/80 bg-charcoal py-6 mt-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-      <p>© 2026 MKS Publications. Part of MKS Brandings & Titles, MKS Productions Studios & MKS Cosmetics & Herbals.</p>
-      <p>Imagination + Realisation = Success</p>
+  <footer class="border-t border-white/10 bg-charcoal/50 py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+      <div class="flex items-center gap-3">
+        <svg class="w-8 h-7"><use href="#mks-logo"/></svg>
+        <span>&copy; 2026 MKS Publications. All rights reserved.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-5">
+        <button onclick="requireAuth('depot')" class="hover:text-gold">Book Depot</button>
+        <button onclick="navigate('publish')" class="hover:text-gold">Publish With Us</button>
+        <button onclick="navigate('verify')" class="hover:text-gold">Verify Edition</button>
+      </div>
     </div>
   </footer>
 
-  <!-- Auth Modal -->
-  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="w-full max-w-md rounded-2xl bg-charcoal border border-zinc-800 p-6 space-y-5">
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg font-bold text-white">Sign In to MKS Publications</h3>
-        <button onclick="closeAuthModal()" class="text-zinc-500 hover:text-white">✕</button>
-      </div>
-      <form onsubmit="handleLogin(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs text-zinc-400 mb-1">Username</label>
-          <input id="login-username" type="text" required placeholder="e.g., devaa_reader" class="w-full rounded-lg bg-obsidian border border-zinc-800 px-3 py-2 text-sm text-white outline-none focus:border-gold" />
-        </div>
-        <div>
-          <label class="block text-xs text-zinc-400 mb-1">Email</label>
-          <input id="login-email" type="email" required placeholder="you@example.com" class="w-full rounded-lg bg-obsidian border border-zinc-800 px-3 py-2 text-sm text-white outline-none focus:border-gold" />
-        </div>
-        <button type="submit" class="w-full py-2.5 rounded-lg bg-gold text-black font-semibold text-sm hover:bg-goldLight transition">
-          Continue as Member
-        </button>
-      </form>
-      <p class="text-[11px] text-zinc-500 text-center">
-        Tip: Replace mock login with your Firebase Auth snippet in the script block whenever ready.
-      </p>
-    </div>
-  </div>
+  <!-- Firebase Auth & App Script -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      updateProfile,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-  <!-- Protected Web Reader Modal -->
-  <div id="reader-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
-    <div class="w-full max-w-2xl rounded-2xl bg-charcoal border border-gold/40 overflow-hidden">
-      <div class="flex items-center justify-between px-6 py-4 border-b border-zinc-800">
-        <div>
-          <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">Protected Web Reader</span>
-          <h3 id="reader-title" class="text-base font-bold text-white">Document Title</h3>
-        </div>
-        <button onclick="closeReader()" class="text-zinc-400 hover:text-white text-lg">✕</button>
-      </div>
-      <div oncontextmenu="return false;" class="protected-reader p-6 max-h-[60vh] overflow-y-auto text-sm text-zinc-300 whitespace-pre-line leading-relaxed bg-obsidian">
-        <p id="reader-content"></p>
-      </div>
-      <div class="px-6 py-4 border-t border-zinc-800 flex items-center justify-between bg-charcoal">
-        <span class="text-[11px] text-zinc-500">Right-click & text copy disabled for protection</span>
-        <button onclick="downloadCheck()" class="px-4 py-1.5 rounded-lg bg-gold text-black text-xs font-semibold hover:bg-goldLight transition">
-          Download PDF
-        </button>
-      </div>
-    </div>
-  </div>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCuH3RsLtWxd6uaffGyq288ostpNhVGAmY",
+      authDomain: "mks-publications.firebaseapp.com",
+      projectId: "mks-publications",
+      storageBucket: "mks-publications.firebasestorage.app",
+      messagingSenderId: "538890350453",
+      appId: "1:538890350453:web:040c2a72cba4c7bf93ad3c",
+      measurementId: "G-NPQ95LD7KJ"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const googleProvider = new GoogleAuthProvider();
+
+    let isSignUpMode = false;
+
+    window.openAuthModal = () => navigate('login');
+
+    window.toggleAuthMode = () => {
+      isSignUpMode = !isSignUpMode;
+      document.getElementById('login-name').classList.toggle('hidden', !isSignUpMode);
+      document.getElementById('auth-page-title').textContent = isSignUpMode ? 'Create Account' : 'Member Access';
+      document.getElementById('auth-submit-btn').textContent = isSignUpMode ? 'Sign Up' : 'Sign In';
+      document.getElementById('auth-toggle-btn').textContent = isSignUpMode
+        ? 'Already have an account? Sign In'
+        : 'New here? Create an account (Sign Up)';
+      document.getElementById('auth-error').classList.add('hidden');
+    };
+
+    window.loginWithGoogle = async () => {
+      const errEl = document.getElementById('auth-error');
+      errEl.classList.add('hidden');
+      try {
+        await signInWithPopup(auth, googleProvider);
+        navigate('depot');
+      } catch (err) {
+        errEl.textContent = err.message.replace('Firebase: ', '');
+        errEl.classList.remove('hidden');
+      }
+    };
+
+    window.handleEmailAuth = async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('login-name').value.trim();
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      const errEl = document.getElementById('auth-error');
+      errEl.classList.add('hidden');
+
+      try {
+        if (isSignUpMode) {
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          if (name) await updateProfile(cred.user, { displayName: name });
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+        }
+        navigate('depot');
+      } catch (err) {
+        errEl.textContent = err.message.replace('Firebase: ', '');
+        errEl.classList.remove('hidden');
+      }
+    };
+
+    window.handleLogout = async () => {
+      await signOut(auth);
+      navigate('guest');
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      const badge = document.getElementById('user-badge');
+      const crown = document.getElementById('user-crown-icon');
+      const upgradeBtn = document.getElementById('upgrade-btn');
+      const btn = document.getElementById('auth-btn');
+
+      if (user) {
+        window.state.loggedIn = true;
+        window.state.userName = user.displayName || user.email.split('@')[0];
+        window.state.isPremium = localStorage.getItem('mks_premium_' + user.uid) === 'true';
+        window.state.currentUid = user.uid;
+
+        badge.classList.remove('hidden');
+        document.getElementById('user-badge-text').textContent = window.state.userName;
+
+        if (window.state.isPremium) {
+          crown.classList.remove('hidden');
+          badge.classList.add('bg-gold/10', 'text-gold', 'gold-border');
+          badge.classList.remove('bg-white/5', 'text-ivory', 'border-white/10');
+          upgradeBtn.classList.add('hidden');
+        } else {
+          crown.classList.add('hidden');
+          badge.classList.remove('bg-gold/10', 'text-gold', 'gold-border');
+          badge.classList.add('bg-white/5', 'text-ivory', 'border-white/10');
+          upgradeBtn.classList.remove('hidden');
+        }
+
+        btn.textContent = 'Sign Out';
+        btn.onclick = window.handleLogout;
+        lucide.createIcons();
+      } else {
+        window.state.loggedIn = false;
+        window.state.isPremium = false;
+        window.state.currentUid = null;
+        window.state.userName = '';
+        badge.classList.add('hidden');
+        upgradeBtn.classList.add('hidden');
+        btn.textContent = 'Login / Sign Up';
+        btn.onclick = () => navigate('login');
+      }
+    
+      });
+  </script>
 
   <script>
-    // === APP STATE ===
-    let currentUser = JSON.parse(localStorage.getItem('mks_user') || 'null');
+    const CATEGORIES = [
+      'All',
+      'By Devendra Verma',
+      'MKS Published Authors',
+      'Academic Guides (Class 11 & 12)',
+      'NEET, JEE & Other Competitions',
+      'Sample Papers',
+      'MKS Specials',
+      'Self-Help & Philosophy',
+      'Poetry & Fiction',
+      'Free Samples'
+    ];
 
     const BOOKS = [
       {
-        id: 'seven-phases',
-        title: 'THE SEVEN PHASES: Art of Becoming',
-        author: 'Devendra Verma',
-        language: 'English',
-        tag: 'Flagship Edition',
-        pages: '75 Pages • 5.5×8.5 in',
-        preview: 'Phase 1: The Debugging\nPhase 2: Core Architecture\nPhase 3: Networking & Encryption\n...\nPhase 7: The Silent Architect (Reverse Engineering Legacies)\n\n"The writer of the next chapter isn\'t me, it\'s the person looking at this page right now."'
-      },
-      {
-        id: 'chem-ch1-mcq',
-        title: 'Class 12 Chemistry: Solutions 500-MCQ Bank',
-        author: 'MKS Publications',
-        language: 'English',
-        tag: 'Academic',
-        pages: '500 Non-Repeating MCQs',
-        preview: 'High-yield objective questions covering Molarity, Molality, Henry\'s Law, Raoult\'s Law, Colligative Properties, and Van\'t Hoff Factor.'
-      },
-      {
-        id: 'physics-guide',
+        id: 'phy12',
+        code: 'MKS-PHY-12-2027',
         title: 'Class 12 Physics High-Yield Guide',
-        author: 'MKS Publications',
+        author: 'Devendra Verma',
+        category: 'Academic Guides (Class 11 & 12)',
+        tags: ['By Devendra Verma', 'Academic Guides (Class 11 & 12)', 'Free Samples'],
         language: 'English',
-        tag: 'Board + NEET',
-        pages: '14 Chapters',
-        preview: 'Structured chapter-wise summary, important derivations, and formula checklists for Session 2026–27.'
+        price: '₹199',
+        desc: '14-chapter print-ready A4 guide featuring 140 board-pattern questions, Tier 1 & Tier 2 analysis, and Mistake-Box alerts.',
+        chapters: '14 Chapters · 140 High-Yield Questions'
+      },
+      {
+        id: 'bio12',
+        code: 'MKS-BIO-12-2027',
+        title: 'Class 12 Biology MCQ Vault',
+        author: 'Devendra Verma',
+        category: 'NEET, JEE & Other Competitions',
+        tags: ['By Devendra Verma', 'NEET, JEE & Other Competitions'],
+        language: 'English',
+        price: '₹249',
+        link: 'https://drive.google.com/file/d/1ZK_7Of4zxh0nhigbzNTKwdMordvBLKw-/preview',
+        desc: '13-chapter board & NEET MCQ Vault with 50 non-repetitive questions per chapter and a separate answer sheet.',
+        chapters: '13 Chapters · 650 MCQs'
+      },
+      {
+        id: 'chem12',
+        code: 'MKS-CHM-12-2027',
+        title: 'Solutions 500-MCQ Bank (Chemistry)',
+        author: 'Devendra Verma',
+        category: 'NEET, JEE & Other Competitions',
+        tags: ['By Devendra Verma', 'NEET, JEE & Other Competitions'],
+        language: 'English',
+        price: '₹149',
+        desc: 'Focused Class 12 Chemistry Chapter 1 mastery bank with 500 curated MCQs for NEET and board prep.',
+        chapters: 'Chapter 1 · 500 MCQs'
+      },
+      {
+        id: 'sevenphases',
+        code: 'MKS-SH-001',
+        title: 'The Seven Phases: The Art of Becoming',
+        author: 'Devendra Verma',
+        category: 'Self-Help & Philosophy',
+        tags: ['By Devendra Verma', 'Self-Help & Philosophy'],
+        language: 'English',
+        price: '₹299',
+        desc: 'A psychological and self-development book formatted for 5.5 × 8.5 editions—from Debugging to The Silent Architect.',
+        chapters: '7 Phases · Self-Mastery'
+      },
+      {
+        id: 'kavya',
+        code: 'MKS-POE-102',
+        title: 'Tumhein Khabar Bhi Nahi (Poetry Collection)',
+        author: 'MKS Published Author',
+        category: 'Poetry & Fiction',
+        tags: ['MKS Published Authors', 'Poetry & Fiction', 'Free Samples'],
+        language: 'Hindi',
+        price: '₹129',
+        desc: 'An evocative collection of Hindi poetry, shayari, and lyrical ballads published exclusively under MKS Publications.',
+        chapters: '42 Original Pieces'
       }
     ];
 
-    const SUBJECTS_BY_CLASS = {
-      '12': ['Biology (Science)', 'Physics (Science)', 'Chemistry (Science)', 'Mathematics', 'History (Arts)', 'Political Science (Arts)', 'Geography (Arts)', 'English Core', 'Physical Education'],
-      '11': ['Biology (Science)', 'Physics (Science)', 'Chemistry (Science)', 'Mathematics', 'History (Arts)', 'Political Science (Arts)', 'Economics (Arts)', 'English Core'],
-      '10': ['Science', 'Mathematics', 'Social Science', 'English', 'Hindi'],
-      '9': ['Science', 'Mathematics', 'Social Science', 'English', 'Hindi'],
-      '8': ['Science', 'Mathematics', 'Social Science', 'English', 'Hindi'],
-      '7': ['Science', 'Mathematics', 'Social Science', 'English', 'Hindi'],
-      '6': ['Science', 'Mathematics', 'Social Science', 'English', 'Hindi']
+    window.state = {
+      loggedIn: false,
+      userName: '',
+      isPremium: false,
+      category: 'All',
+      language: 'All',
+      selectedBook: BOOKS[0],
+      library: ['phy12']
     };
 
-    // === NAVIGATION ===
-    function switchTab(tabId) {
-      document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
-      document.getElementById('tab-' + tabId).classList.remove('hidden');
-
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        if (btn.dataset.tab === tabId) {
-          btn.classList.remove('text-zinc-400');
-          btn.classList.add('text-gold');
-        } else {
-          btn.classList.remove('text-gold');
-          btn.classList.add('text-zinc-400');
-        }
+    function navigate(page) {
+      document.querySelectorAll('.page-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('page-' + page).classList.remove('hidden');
+      document.querySelectorAll('.seq-btn').forEach(b => {
+        b.classList.toggle('bg-gold/15', b.dataset.nav === page);
+        b.classList.toggle('text-gold', b.dataset.nav === page);
       });
+      if (page === 'depot') renderDepot();
+      if (page === 'library') renderLibrary();
+      if (page === 'details') renderDetails();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
     }
 
-    // === BOOK RENDERING ===
-    function renderBooks(filter = 'all') {
-      const grid = document.getElementById('books-grid');
-      const items = filter === 'all' ? BOOKS : BOOKS.filter(b => b.language === filter);
-      if (!items.length) {
-        grid.innerHTML = `<p class="text-sm text-zinc-500 col-span-full">No books added in this filter yet. Check back soon!</p>`;
+    function requireAuth(targetPage) {
+      if (window.state.loggedIn) return navigate(targetPage);
+      navigate('login');
+    }
+
+    function renderGuestPreviews() {
+      const container = document.getElementById('guest-preview-grid');
+      container.innerHTML = BOOKS.slice(0, 4).map(b => `
+        <div onclick="requireAuth('depot')" class="cursor-pointer group bg-charcoal border border-white/10 hover:border-gold/50 rounded-xl p-5 transition relative overflow-hidden">
+          <div class="absolute top-3 right-3 text-gold/80"><i data-lucide="lock" class="w-4 h-4"></i></div>
+          <span class="text-[10px] uppercase tracking-wider text-gold">${b.language}</span>
+          <h3 class="font-serif font-semibold mt-2 text-sm group-hover:text-gold transition">${b.title}</h3>
+          <p class="text-xs text-muted mt-1">by ${b.author}</p>
+          <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs">
+            <span class="font-semibold text-ivory">${b.price}</span>
+            <span class="text-gold">Unlock →</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderCategoryTabs() {
+      const el = document.getElementById('category-tabs');
+      el.innerHTML = CATEGORIES.map(c => `
+        <button onclick="setCategory('${c.replace(/'/g, "\\'")}')" class="px-4 py-1.5 rounded-full text-xs whitespace-nowrap border transition ${window.state.category === c ? 'bg-gold text-obsidian border-gold font-semibold' : 'bg-charcoal border-white/10 text-muted hover:text-ivory'}">${c}</button>
+      `).join('');
+    }
+
+    function setCategory(cat) {
+      window.state.category = cat;
+      renderCategoryTabs();
+      renderDepot();
+    }
+
+    function setLanguage(lang) {
+      window.state.language = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        const active = b.dataset.lang === lang;
+        b.className = `lang-btn px-3 py-1.5 rounded-md ${active ? 'bg-gold text-obsidian font-semibold' : 'text-muted hover:text-ivory'}`;
+      });
+      renderDepot();
+    }
+
+    function renderDepot() {
+      renderCategoryTabs();
+      const grid = document.getElementById('depot-grid');
+      const panel = document.getElementById('mks-specials-panel');
+
+      if (window.state.category === 'MKS Specials') {
+        if (panel) {
+          panel.classList.remove('hidden');
+          renderMksSpecials();
+        }
+        grid.innerHTML = '';
+        return;
+      } else if (panel) {
+        panel.classList.add('hidden');
+      }
+
+      const q = (document.getElementById('search-input')?.value || '').toLowerCase();
+      const filtered = BOOKS.filter(b => {
+        const matchCat = window.state.category === 'All' || b.tags.includes(window.state.category);
+        const matchLang = window.state.language === 'All' || b.language === window.state.language;
+        const matchQ = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q);
+        return matchCat && matchLang && matchQ;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-muted text-sm">No MKS editions found matching your filter.</div>`;
         return;
       }
-      grid.innerHTML = items.map(book => `
-        <div class="rounded-xl bg-charcoal border border-zinc-800 hover:border-gold/50 transition p-5 flex flex-col justify-between gap-4">
+      grid.innerHTML = filtered.map(b => `
+        <div class="bg-charcoal border border-white/10 hover:border-gold/50 gold-glow rounded-2xl p-5 flex flex-col justify-between transition">
           <div>
-            <div class="flex items-center justify-between text-[11px] mb-2">
-              <span class="px-2 py-0.5 rounded bg-gold/10 text-gold font-medium">${book.tag}</span>
-              <span class="text-zinc-500">${book.language}</span>
+            <div class="flex items-center justify-between text-[10px] uppercase tracking-wider mb-3">
+              <span class="px-2 py-0.5 rounded bg-gold/10 text-gold border gold-border">MKS Verified</span>
+              <span class="text-muted">${b.language}</span>
             </div>
-            <h3 class="text-base font-bold text-white leading-snug">${book.title}</h3>
-            <p class="text-xs text-zinc-400 mt-1">By ${book.author} • ${book.pages}</p>
+            <h3 class="font-serif text-base font-bold leading-snug">${b.title}</h3>
+            <p class="text-xs text-muted mt-1">by ${b.author}</p>
+            <p class="text-xs text-gray-400 mt-3 line-clamp-2">${b.desc}</p>
           </div>
-          <div class="flex gap-2">
-            <button onclick="openReader('${book.title.replace(/'/g, "\\'")}', \`${book.preview.replace(/`/g, '')}\`)" class="flex-1 py-2 rounded-lg bg-surface border border-zinc-700 text-xs font-medium text-zinc-200 hover:border-gold transition">
-              Read Preview
-            </button>
-            <button onclick="downloadCheck()" class="flex-1 py-2 rounded-lg bg-gold text-black text-xs font-semibold hover:bg-goldLight transition">
-              PDF
-            </button>
+          <div class="mt-5 pt-4 border-t border-white/5 flex items-center justify-between gap-2">
+            <span class="font-semibold text-gold">${b.price}</span>
+            <button onclick="viewBook('${b.id}')" class="px-3.5 py-1.5 rounded-lg bg-gold text-obsidian text-xs font-semibold hover:bg-goldlight transition">View Book</button>
           </div>
         </div>
       `).join('');
+      lucide.createIcons();
     }
 
-    function filterBooks(lang) {
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        if (btn.dataset.filter === lang) {
-          btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-gold text-black';
-        } else {
-          btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-surface text-zinc-300 border border-zinc-800';
-        }
-      });
-      renderBooks(lang);
+    function viewBook(id) {
+      window.state.selectedBook = BOOKS.find(b => b.id === id) || BOOKS[0];
+      navigate('details');
     }
 
-    // === SAMPLE PAPERS ===
-    function renderSamplePapers() {
-      const cls = document.getElementById('class-selector').value;
-      const grid = document.getElementById('papers-grid');
-      const subjects = SUBJECTS_BY_CLASS[cls] || [];
-      grid.innerHTML = subjects.map(sub => `
-        <div class="rounded-xl bg-charcoal border border-zinc-800 p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-gold">Class ${cls}</span>
-            <span class="text-[11px] text-zinc-500">10 Papers</span>
-          </div>
-          <h3 class="text-sm font-bold text-white">${sub}</h3>
-          <p class="text-xs text-zinc-400">Session 2026–27 model papers & solved sets.</p>
-          <button onclick="downloadCheck()" class="w-full py-2 rounded-lg bg-surface border border-zinc-700 text-xs font-medium text-zinc-200 hover:border-gold hover:text-gold transition">
-            Download Sample Paper Set
-          </button>
+    function renderDetails() {
+      const b = window.state.selectedBook;
+      document.getElementById('details-container').innerHTML = `
+        <div class="bg-obsidian border gold-border rounded-xl p-6 flex flex-col items-center justify-center text-center min-h-[260px]">
+          <svg class="w-16 h-14 mb-4"><use href="#mks-logo"/></svg>
+          <span class="text-[10px] uppercase tracking-widest text-gold">${b.language} Edition</span>
+          <h3 class="font-serif text-lg font-bold mt-2">${b.title}</h3>
+          <p class="text-xs text-muted mt-1">${b.author}</p>
         </div>
-      `).join('');
+        <div class="md:col-span-2 flex flex-col justify-between">
+          <div>
+            <span class="text-xs text-gold font-medium">${b.category} · Code: ${b.code}</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2">${b.title}</h2>
+            <p class="text-sm text-gray-300 mt-3 leading-relaxed">${b.desc}</p>
+            <p class="text-xs text-muted mt-3">${b.chapters}</p>
+          </div>
+          <div class="mt-8 grid sm:grid-cols-2 gap-3">
+            <button onclick="downloadWatermarked('${b.title}')" class="py-3 px-4 rounded-xl border gold-border text-sm font-semibold hover:bg-gold/10 flex items-center justify-center gap-2">
+              <i data-lucide="download" class="w-4 h-4 text-gold"></i> Buy PDF (${b.price})
+            </button>
+            <button onclick="openReader('${b.id}')" class="py-3 px-4 rounded-xl bg-gold text-obsidian text-sm font-semibold hover:bg-goldlight flex items-center justify-center gap-2">
+              <i data-lucide="book-open" class="w-4 h-4"></i> Read in Premium Reader
+            </button>
+          </div>
+          <p class="text-[11px] text-muted mt-3">Standard buyers receive a watermarked PDF download. MKS Premium members read directly in the protected web reader.</p>
+        </div>
+      `;
+      lucide.createIcons();
     }
 
-    // === AUTH & READER ===
-    function updateAuthUI() {
-      const banner = document.getElementById('guest-banner');
-      const badge = document.getElementById('user-badge');
-      const loginBtn = document.getElementById('login-btn');
-      const crown = document.getElementById('crown-icon');
-      const nameEl = document.getElementById('display-username');
+    function downloadWatermarked(title) {
+      alert(`Demo Checkout: "${title}" would download with dynamic watermark stamped for ${window.state.userName || 'Buyer'}.`);
+    }
 
-      if (currentUser) {
-        banner.classList.add('hidden');
-        badge.classList.remove('hidden');
-        badge.classList.add('flex');
-        loginBtn.classList.add('hidden');
-        nameEl.textContent = currentUser.username;
-        if (currentUser.premium) crown.classList.remove('hidden');
-        else crown.classList.add('hidden');
+    function openReader(id) {
+      const b = BOOKS.find(x => x.id === id) || window.state.selectedBook;
+      document.getElementById('reader-title').textContent = b.title;
+      const bodyEl = document.getElementById('reader-body');
+      if (b.link) {
+        bodyEl.innerHTML = `<iframe src="${b.link}" class="w-full h-[650px] rounded-xl border gold-border bg-obsidian" allow="autoplay"></iframe>`;
       } else {
-        banner.classList.remove('hidden');
-        badge.classList.add('hidden');
-        badge.classList.remove('flex');
-        loginBtn.classList.remove('hidden');
+        bodyEl.innerHTML = `
+          <p><strong>Key Concept:</strong> Every MKS Publications guide is structured to eliminate repetition and highlight exact board-pattern scoring points.</p>
+          <p><strong>Mistake-Box Alert:</strong> Always check unit conversions before substituting values into numerical equations.</p>
+        `;
       }
+      navigate('reader');
     }
 
-    function openAuthModal() {
-      const m = document.getElementById('auth-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    function closeAuthModal() {
-      const m = document.getElementById('auth-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    function handleLogin(e) {
-      e.preventDefault();
-      const username = document.getElementById('login-username').value.trim();
-      const email = document.getElementById('login-email').value.trim();
-      currentUser = { username, email, premium: false };
-      localStorage.setItem('mks_user', JSON.stringify(currentUser));
-      updateAuthUI();
-      closeAuthModal();
-    }
-
-    function logoutUser() {
-      currentUser = null;
-      localStorage.removeItem('mks_user');
-      updateAuthUI();
-    }
-
-    function activatePremiumDemo() {
-      if (!currentUser) {
-        openAuthModal();
-        return;
-      }
-      currentUser.premium = true;
-      localStorage.setItem('mks_user', JSON.stringify(currentUser));
-      updateAuthUI();
-      alert('👑 MKS Premium active! Crown badge enabled on your profile.');
-    }
-
-    function openReader(title, content) {
-      document.getElementById('reader-title').textContent = title;
-      document.getElementById('reader-content').textContent = content;
-      const m = document.getElementById('reader-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    function closeReader() {
-      const m = document.getElementById('reader-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    function downloadCheck() {
-      if (!currentUser) {
-        alert('Please sign in first to download PDF files.');
-        openAuthModal();
-        return;
-      }
-      alert('Access verified! Link your hosted PDF file URL here for instant download.');
+    function renderLibrary() {
+      const grid = document.getElementById('library-grid');
+      const myBooks = BOOKS.filter(b => window.state.library.includes(b.id) || window.state.isPremium);
+      grid.innerHTML = myBooks.map(b => `
+        <div class="bg-charcoal border gold-border rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-gold">${window.state.isPremium ? 'Unlocked via MKS Premium' : 'Purchased Edition'}</span>
+            <h3 class="font-serif font-bold mt-2">${b.title}</h3>
+            <p class="text-xs text-muted mt-1">by ${b.author}</p>
+          </div>
+          <div class="mt-4 flex gap-2">
+            <button onclick="openReader('${b.id}')" class="flex-1 py-2 rounded-lg bg-gold text-obsidian text-xs font-semibold hover:bg-goldlight">Open Reader</button>
+          </div>
+        </div>
+      `).join('');
     }
 
     function submitInquiry(e) {
       e.preventDefault();
-      document.getElementById('inquiry-status').classList.remove('hidden');
+      document.getElementById('inquiry-ref').textContent = 'MKS-2026-' + Math.floor(100 + Math.random() * 899);
+      document.getElementById('inquiry-success').classList.remove('hidden');
       e.target.reset();
     }
 
-    // Initialize
-    updateAuthUI();
-    renderBooks();
-    renderSamplePapers();
+    function verifyCode() {
+      const val = document.getElementById('verify-input').value.trim().toUpperCase();
+      const match = BOOKS.find(b => b.code === val);
+      const out = document.getElementById('verify-result');
+      if (match) {
+        out.innerHTML = `<span class="text-gold font-semibold">✔ Authentic MKS Edition:</span> "${match.title}" by ${match.author}.`;
+      } else {
+        out.innerHTML = `<span class="text-red-400">Edition code not found. Try <strong>MKS-PHY-12-2027</strong> or <strong>MKS-BIO-12-2027</strong>.</span>`;
+      }
+    }
+
+    // === MKS SPECIALS (Class 6-12 -> Subject -> 10+ Sample Papers) ===
+    const MKS_CLASS_SUBJECTS = {
+          const MKS_STREAM_SUBJECTS = {
+      '11': {
+        'Science (PCB)': ['Biology', 'Physics', 'Chemistry', 'English', 'Physical Education'],
+        'Maths (PCM)': ['Mathematics', 'Physics', 'Chemistry', 'English', 'Computer Science'],
+        'Arts': ['History', 'Geography', 'Political Science', 'Economics', 'English', 'Hindi']
+      },
+      '12': {
+        'Science (PCB)': ['Biology', 'Physics', 'Chemistry', 'English', 'Physical Education'],
+        'Maths (PCM)': ['Mathematics', 'Physics', 'Chemistry', 'English', 'Computer Science'],
+        'Arts': ['History', 'Geography', 'Political Science', 'Economics', 'English', 'Hindi']
+      }
+    };
+
+    const mksState = {
+      cls: '12',
+      stream: 'Science (PCB)',
+      subject: 'Biology'
+    };
+
+      "Class 10": ["Science", "Mathematics", "Social Science", "English", "Hindi"],
+      "Class 9":  ["Science", "Mathematics", "Social Science", "English", "Hindi"],
+      "Class 8":  ["Science", "Mathematics", "Social Science", "English", "Hindi", "Sanskrit"],
+      "Class 7":  ["Science", "Mathematics", "Social Science", "English", "Hindi", "Sanskrit"],
+      "Class 6":  ["Science", "Mathematics", "Social Science", "English", "Hindi", "Sanskrit"]
+    };
+
+    const MKS_LIVE_PAPERS = {
+      "Class 12": {
+        "Biology": {
+          1: {
+            title: "Class 12 Biology MCQ Vault (MKS Special)",
+            type: "13 Chapters · 650 MCQs",
+            link: "https://drive.google.com/file/d/1ZK_7Of4zxh0nhigbzNTKwdMordvBLKw-/preview"
+          }
+        }
+      }
+    };
+
+    let mksState = { cls: "Class 12", subject: "Biology" };
+
+    function renderMksSpecials() {
+      const clsContainer = document.getElementById("mks-class-tabs");
+      const subContainer = document.getElementById("mks-subject-tabs");
+      const grid = document.getElementById("mks-papers-grid");
+      if (!clsContainer || !subContainer || !grid) return;
+
+      clsContainer.innerHTML = Object.keys(MKS_CLASS_SUBJECTS).map(c => {
+        const active = c === mksState.cls;
+        return `<button onclick="selectMksClass('${c}')" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition border ${active ? 'bg-gold text-obsidian border-gold' : 'bg-surface text-ivory border-white/10 hover:border-gold/50'}">${c}</button>`;
+      }).join("");
+
+      const subjects = MKS_CLASS_SUBJECTS[mksState.cls] || [];
+      if (!subjects.includes(mksState.subject)) mksState.subject = subjects[0];
+
+      subContainer.innerHTML = subjects.map(s => {
+        const active = s === mksState.subject;
+        return `<button onclick="selectMksSubject('${s}')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition border ${active ? 'bg-gold/20 text-gold border-gold' : 'bg-obsidian text-muted border-white/10 hover:text-ivory'}">${s}</button>`;
+      }).join("");
+
+      const liveMap = (MKS_LIVE_PAPERS[mksState.cls] && MKS_LIVE_PAPERS[mksState.cls][mksState.subject]) || {};
+      let cards = "";
+      for (let i = 1; i <= 10; i++) {
+        const num = String(i).padStart(2, "0");
+        const live = liveMap[i];
+        const title = live ? live.title : `${mksState.cls} ${mksState.subject} · Sample Paper ${num}`;
+        const type = live ? live.type : "MKS Special · Board Pattern";
+
+        cards += `
+          <div class="p-4 rounded-xl bg-surface border ${live ? 'border-gold/50' : 'border-white/10'} flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded ${live ? 'bg-gold/20 text-gold' : 'bg-white/5 text-muted'}">
+                  ${live ? 'LIVE PDF' : 'Paper ' + num}
+                </span>
+              </div>
+              <h4 class="text-sm font-semibold text-ivory leading-snug">${title}</h4>
+              <p class="text-[11px] text-muted mt-1">${type}</p>
+            </div>
+                      ${live
+            ? `<div class="grid grid-cols-2 gap-2">
+                 <button onclick="openMksPdf('${title.replace(/'/g, "\\'")}', '${live.link}')" class="py-2 rounded-lg bg-gold text-obsidian text-xs font-semibold hover:opacity-90 transition">Read</button>
+                 <a href="${getDriveDownloadUrl(live.link)}" target="_blank" rel="noopener" class="py-2 rounded-lg border gold-border text-gold text-xs font-semibold text-center hover:bg-gold/10 transition flex items-center justify-center gap-1">
+                   <i data-lucide="download" class="w-3.5 h-3.5"></i> PDF
+                 </a>
+               </div>`
+            : `<button disabled class="w-full py-2 rounded-lg bg-white/5 text-muted text-xs font-medium cursor-not-allowed">Coming Soon</button>`
+                      }
+                     
+          </div>
+        `;
+      }
+      grid.innerHTML = cards;
+    }
+
+        function selectMksClass(c) {
+      mksState.cls = c;
+      mksState.stream = Object.keys(MKS_STREAM_SUBJECTS[c])[0];
+      mksState.subject = MKS_STREAM_SUBJECTS[c][mksState.stream][0];
+      renderMksSpecials();
+    }
+
+    function selectMksStream(st) {
+      mksState.stream = st;
+      mksState.subject = MKS_STREAM_SUBJECTS[mksState.cls][st][0];
+      renderMksSpecials();
+    }
+
+    function selectMksSubject(s) {
+      mksState.subject = s;
+      renderMksSpecials();
+    }
+
+    function getDriveDownloadUrl(previewUrl) {
+      const match = previewUrl.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      return match ? `https://drive.google.com/uc?export=download&id=${match[1]}` : previewUrl;
+    }
+
+    function openPremiumModal() {
+      if (!window.state.loggedIn) return navigate('login');
+      document.getElementById('premium-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closePremiumModal() {
+      document.getElementById('premium-modal').classList.add('hidden');
+    }
+
+    function activatePremiumDemo() {
+      if (!window.state.currentUid) return navigate('login');
+      localStorage.setItem('mks_premium_' + window.state.currentUid, 'true');
+      window.state.isPremium = true;
+      document.getElementById('user-crown-icon').classList.remove('hidden');
+      const badge = document.getElementById('user-badge');
+      badge.classList.add('bg-gold/10', 'text-gold', 'gold-border');
+      badge.classList.remove('bg-white/5', 'text-ivory', 'border-white/10');
+      document.getElementById('upgrade-btn').classList.add('hidden');
+      closePremiumModal();
+      alert('Welcome to MKS Premium! Crown badge unlocked, Local Books PDFs free & 2 Ad Reels perk active.');
+      renderDepot();
+    }
+
+    function openMksPdf(title, link) {
+      document.getElementById("reader-title").textContent = title;
+      document.getElementById("reader-body").innerHTML = `<iframe src="${link}" class="w-full h-[650px] rounded-xl border gold-border bg-obsidian" allow="autoplay"></iframe>`;
+      navigate("reader");
+    }
+
+    renderGuestPreviews();
+    navigate('guest');
   </script>
 </body>
 </html>
