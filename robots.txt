@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mkspublications.vercel.app/sitemap.xml
