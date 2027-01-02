@@ -223,14 +223,14 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <h1 class="font-serif text-3xl font-bold gold-gradient">MKS Book Depot</h1>
-            <p class="text-sm text-muted mt-1">Only books authored by Devendra Verma or officially published under MKS Publications.</p>
+            <h1 id="depot-heading" class="font-serif text-3xl font-bold gold-gradient">MKS Book Depot</h1>
+            <p id="depot-sub" class="text-sm text-muted mt-1">Only books authored by Devendra Verma or officially published under MKS Publications.</p>
           </div>
           <div class="flex flex-wrap items-center gap-3">
+            <!-- Only English & Hindi (All removed) -->
             <div class="inline-flex bg-charcoal border border-white/10 rounded-lg p-1 text-xs">
-              <button onclick="setLanguage('All')" data-lang="All" class="lang-btn px-3 py-1.5 rounded-md bg-gold text-obsidian font-semibold">All</button>
+              <button onclick="setLanguage('English')" data-lang="English" class="lang-btn px-3 py-1.5 rounded-md bg-gold text-obsidian font-semibold">English</button>
               <button onclick="setLanguage('Hindi')" data-lang="Hindi" class="lang-btn px-3 py-1.5 rounded-md text-muted hover:text-ivory">Hindi</button>
-              <button onclick="setLanguage('English')" data-lang="English" class="lang-btn px-3 py-1.5 rounded-md text-muted hover:text-ivory">English</button>
             </div>
             <div class="relative">
               <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3 top-2.5"></i>
@@ -245,19 +245,19 @@
         <div id="mks-specials-panel" class="hidden mb-10 p-5 sm:p-6 rounded-2xl bg-charcoal border gold-border">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
             <div>
-              <h2 class="font-serif text-xl sm:text-2xl gold-gradient font-semibold">MKS Specials · Sample Papers Vault</h2>
-              <p class="text-xs sm:text-sm text-muted mt-1">Select Class (6–12) → Stream (11–12) → Subject → Paper (10+ per subject)</p>
+              <h2 id="mks-panel-title" class="font-serif text-xl sm:text-2xl gold-gradient font-semibold">MKS Specials · Sample Papers Vault</h2>
+              <p id="mks-panel-sub" class="text-xs sm:text-sm text-muted mt-1">Select Class (6–12) → Stream (11–12) → Subject → Paper (10+ per subject)</p>
             </div>
-            <span class="text-xs px-3 py-1 rounded-full bg-gold/10 text-gold border gold-border">Class 6–12</span>
+            <span id="mks-panel-badge" class="text-xs px-3 py-1 rounded-full bg-gold/10 text-gold border gold-border">Class 6–12</span>
           </div>
 
           <div class="mb-4">
-            <p class="text-[11px] uppercase tracking-wider text-muted mb-2">1. Select Class</p>
+            <p id="mks-class-label" class="text-[11px] uppercase tracking-wider text-muted mb-2">1. Select Class</p>
             <div id="mks-class-tabs" class="flex flex-wrap gap-2"></div>
           </div>
 
           <div id="mks-stream-wrap" class="mb-4 hidden">
-            <p class="text-[11px] uppercase tracking-wider text-muted mb-2">2. Select Stream</p>
+            <p id="mks-stream-label" class="text-[11px] uppercase tracking-wider text-muted mb-2">2. Select Stream</p>
             <div id="mks-stream-tabs" class="flex flex-wrap gap-2"></div>
           </div>
 
@@ -295,6 +295,9 @@
             <h2 id="reader-title" class="font-serif text-xl font-bold">Class 12 Physics High-Yield Guide</h2>
           </div>
           <div class="flex items-center gap-2">
+            <a id="reader-translate-btn" href="#" target="_blank" rel="noopener" class="hidden px-3 py-1.5 rounded-lg border gold-border text-xs text-gold hover:bg-gold/10 flex items-center gap-1.5">
+              <i data-lucide="languages" class="w-3.5 h-3.5"></i> Translate to Hindi
+            </a>
             <button onclick="alert('Page bookmarked to My Library!')" class="px-3 py-1.5 rounded-lg border gold-border text-xs hover:bg-gold/10 flex items-center gap-1.5">
               <i data-lucide="bookmark" class="w-3.5 h-3.5 text-gold"></i> Bookmark
             </button>
@@ -632,6 +635,18 @@
       'Free Samples'
     ];
 
+    const HI_MAP = {
+      'Class 12': 'कक्षा 12', 'Class 11': 'कक्षा 11', 'Class 10': 'कक्षा 10',
+      'Class 9': 'कक्षा 9', 'Class 8': 'कक्षा 8', 'Class 7': 'कक्षा 7', 'Class 6': 'कक्षा 6',
+      'Science (PCB)': 'विज्ञान (PCB)', 'Maths (PCM)': 'गणित (PCM)', 'Arts': 'कला (Arts)',
+      'Biology': 'जीव विज्ञान', 'Physics': 'भौतिक विज्ञान', 'Chemistry': 'रसायन विज्ञान',
+      'Mathematics': 'गणित', 'English': 'अंग्रेज़ी', 'Hindi': 'हिंदी',
+      'Physical Education': 'शारीरिक शिक्षा', 'Computer Science': 'कंप्यूटर साइंस',
+      'History': 'इतिहास', 'Geography': 'भूगोल', 'Political Science': 'राजनीति विज्ञान',
+      'Economics': 'अर्थशास्त्र', 'Science': 'विज्ञान', 'Social Science': 'सामाजिक विज्ञान',
+      'Sanskrit': 'संस्कृत'
+    };
+
     const BOOKS = [
       {
         id: 'phy12',
@@ -702,7 +717,7 @@
       isPremium: false,
       currentUid: null,
       category: 'All',
-      language: 'All',
+      language: 'English',
       selectedBook: BOOKS[0],
       library: ['phy12']
     };
@@ -767,6 +782,16 @@
 
     function renderDepot() {
       renderCategoryTabs();
+      const isHi = window.state.language === 'Hindi';
+      const heading = document.getElementById('depot-heading');
+      const sub = document.getElementById('depot-sub');
+      if (heading) heading.textContent = isHi ? 'MKS बुक डिपो' : 'MKS Book Depot';
+      if (sub) {
+        sub.textContent = isHi
+          ? 'केवल देवेंद्र वर्मा द्वारा लिखित या MKS प्रकाशन के अंतर्गत आधिकारिक रूप से प्रकाशित पुस्तकें।'
+          : 'Only books authored by Devendra Verma or officially published under MKS Publications.';
+      }
+
       const grid = document.getElementById('depot-grid');
       const panel = document.getElementById('mks-specials-panel');
 
@@ -784,21 +809,20 @@
       const q = (document.getElementById('search-input')?.value || '').toLowerCase();
       const filtered = BOOKS.filter(b => {
         const matchCat = window.state.category === 'All' || b.tags.includes(window.state.category);
-        const matchLang = window.state.language === 'All' || b.language === window.state.language;
         const matchQ = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q);
-        return matchCat && matchLang && matchQ;
+        return matchCat && matchQ;
       });
 
       if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 text-muted text-sm">No MKS editions found matching your filter.</div>`;
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-muted text-sm">${isHi ? 'कोई MKS संस्करण नहीं मिला।' : 'No MKS editions found matching your filter.'}</div>`;
         return;
       }
       grid.innerHTML = filtered.map(b => `
         <div class="bg-charcoal border border-white/10 hover:border-gold/50 gold-glow rounded-2xl p-5 flex flex-col justify-between transition">
           <div>
             <div class="flex items-center justify-between text-[10px] uppercase tracking-wider mb-3">
-              <span class="px-2 py-0.5 rounded bg-gold/10 text-gold border gold-border">MKS Verified</span>
-              <span class="text-muted">${b.language}</span>
+              <span class="px-2 py-0.5 rounded bg-gold/10 text-gold border gold-border">${isHi ? 'MKS सत्यापित' : 'MKS Verified'}</span>
+              <span class="text-muted">${isHi ? 'हिंदी' : b.language}</span>
             </div>
             <h3 class="font-serif text-base font-bold leading-snug">${b.title}</h3>
             <p class="text-xs text-muted mt-1">by ${b.author}</p>
@@ -806,7 +830,7 @@
           </div>
           <div class="mt-5 pt-4 border-t border-white/5 flex items-center justify-between gap-2">
             <span class="font-semibold text-gold">${b.price}</span>
-            <button onclick="viewBook('${b.id}')" class="px-3.5 py-1.5 rounded-lg bg-gold text-obsidian text-xs font-semibold hover:bg-goldlight transition">View Book</button>
+            <button onclick="viewBook('${b.id}')" class="px-3.5 py-1.5 rounded-lg bg-gold text-obsidian text-xs font-semibold hover:bg-goldlight transition">${isHi ? 'देखें' : 'View Book'}</button>
           </div>
         </div>
       `).join('');
@@ -856,9 +880,15 @@
       const b = BOOKS.find(x => x.id === id) || window.state.selectedBook;
       document.getElementById('reader-title').textContent = b.title;
       const bodyEl = document.getElementById('reader-body');
+      const trBtn = document.getElementById('reader-translate-btn');
       if (b.link) {
         bodyEl.innerHTML = `<iframe src="${b.link}" class="w-full h-[650px] rounded-xl border gold-border bg-obsidian" allow="autoplay"></iframe>`;
+        if (trBtn) {
+          trBtn.href = `https://translate.google.com/translate?sl=en&tl=hi&u=${encodeURIComponent(getDriveDownloadUrl(b.link))}`;
+          trBtn.classList.toggle('hidden', window.state.language !== 'Hindi');
+        }
       } else {
+        if (trBtn) trBtn.classList.add('hidden');
         bodyEl.innerHTML = `
           <p><strong>Key Concept:</strong> Every MKS Publications guide is structured to eliminate repetition and highlight exact board-pattern scoring points.</p>
           <p><strong>Mistake-Box Alert:</strong> Always check unit conversions before substituting values into numerical equations.</p>
@@ -1042,6 +1072,21 @@
     };
 
     function renderMksSpecials() {
+      const isHi = window.state.language === 'Hindi';
+      const t = (text) => (isHi && HI_MAP[text]) ? HI_MAP[text] : text;
+
+      const panelTitle = document.getElementById('mks-panel-title');
+      const panelSub = document.getElementById('mks-panel-sub');
+      const panelBadge = document.getElementById('mks-panel-badge');
+      const clsLabel = document.getElementById('mks-class-label');
+      const streamLabel = document.getElementById('mks-stream-label');
+
+      if (panelTitle) panelTitle.textContent = isHi ? 'MKS स्पेशल · सैंपल पेपर्स वॉल्ट' : 'MKS Specials · Sample Papers Vault';
+      if (panelSub) panelSub.textContent = isHi ? 'कक्षा (6–12) → स्ट्रीम (11–12) → विषय → पेपर (10+ प्रति विषय) चुनें' : 'Select Class (6–12) → Stream (11–12) → Subject → Paper (10+ per subject)';
+      if (panelBadge) panelBadge.textContent = isHi ? 'कक्षा 6–12' : 'Class 6–12';
+      if (clsLabel) clsLabel.textContent = isHi ? '1. कक्षा चुनें' : '1. Select Class';
+      if (streamLabel) streamLabel.textContent = isHi ? '2. स्ट्रीम चुनें' : '2. Select Stream';
+
       const clsContainer = document.getElementById('mks-class-tabs');
       const streamWrap = document.getElementById('mks-stream-wrap');
       const streamContainer = document.getElementById('mks-stream-tabs');
@@ -1053,7 +1098,7 @@
 
       clsContainer.innerHTML = ALL_MKS_CLASSES.map(c => {
         const active = c === mksState.cls;
-        return `<button onclick="selectMksClass('${c}')" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition border ${active ? 'bg-gold text-obsidian border-gold' : 'bg-surface text-ivory border-white/10 hover:border-gold/50'}">${c}</button>`;
+        return `<button onclick="selectMksClass('${c}')" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition border ${active ? 'bg-gold text-obsidian border-gold' : 'bg-surface text-ivory border-white/10 hover:border-gold/50'}">${t(c)}</button>`;
       }).join('');
 
       let subjects = [];
@@ -1061,19 +1106,19 @@
         const streams = Object.keys(MKS_STREAM_SUBJECTS[mksState.cls]);
         if (!streams.includes(mksState.stream)) mksState.stream = streams[0];
         streamWrap.classList.remove('hidden');
-        subLabel.textContent = '3. Select Subject';
-        papersLabel.textContent = '4. Sample Papers';
+        subLabel.textContent = isHi ? '3. विषय चुनें' : '3. Select Subject';
+        papersLabel.textContent = isHi ? '4. सैंपल पेपर्स' : '4. Sample Papers';
 
         streamContainer.innerHTML = streams.map(st => {
           const active = st === mksState.stream;
-          return `<button onclick="selectMksStream('${st}')" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition border ${active ? 'bg-gold/20 text-gold border-gold' : 'bg-obsidian text-muted border-white/10 hover:text-ivory'}">${st}</button>`;
+          return `<button onclick="selectMksStream('${st}')" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition border ${active ? 'bg-gold/20 text-gold border-gold' : 'bg-obsidian text-muted border-white/10 hover:text-ivory'}">${t(st)}</button>`;
         }).join('');
 
         subjects = MKS_STREAM_SUBJECTS[mksState.cls][mksState.stream];
       } else {
         streamWrap.classList.add('hidden');
-        subLabel.textContent = '2. Select Subject';
-        papersLabel.textContent = '3. Sample Papers';
+        subLabel.textContent = isHi ? '2. विषय चुनें' : '2. Select Subject';
+        papersLabel.textContent = isHi ? '3. सैंपल पेपर्स' : '3. Sample Papers';
         subjects = MKS_CLASS_SUBJECTS[mksState.cls] || [];
       }
 
@@ -1081,7 +1126,7 @@
 
       subContainer.innerHTML = subjects.map(s => {
         const active = s === mksState.subject;
-        return `<button onclick="selectMksSubject('${s}')" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition border ${active ? 'bg-gold/20 text-gold border-gold' : 'bg-obsidian text-muted border-white/10 hover:text-ivory'}">${s}</button>`;
+        return `<button onclick="selectMksSubject('${s}')" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition border ${active ? 'bg-gold/20 text-gold border-gold' : 'bg-obsidian text-muted border-white/10 hover:text-ivory'}">${t(s)}</button>`;
       }).join('');
 
       const liveMap = (MKS_LIVE_PAPERS[mksState.cls] && MKS_LIVE_PAPERS[mksState.cls][mksState.subject]) || {};
@@ -1089,15 +1134,19 @@
       for (let i = 1; i <= 10; i++) {
         const num = String(i).padStart(2, '0');
         const live = liveMap[i];
-        const title = live ? live.title : `${mksState.cls} ${mksState.subject} · Sample Paper ${num}`;
-        const type = live ? live.type : 'MKS Special · Board Pattern';
+        const title = isHi
+          ? `सैंपल पेपर ${i} (${t(mksState.cls)})`
+          : (live ? live.title : `${mksState.cls} ${mksState.subject} · Sample Paper ${num}`);
+        const type = isHi
+          ? `MKS स्पेशल · ${t(mksState.subject)} · हिंदी`
+          : (live ? live.type : 'MKS Special · Board Pattern');
 
         cards += `
           <div class="p-4 rounded-xl bg-surface border ${live ? 'border-gold/50' : 'border-white/10'} flex flex-col justify-between gap-3">
             <div>
               <div class="flex items-center justify-between gap-2 mb-1.5">
                 <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded ${live ? 'bg-gold/20 text-gold' : 'bg-white/5 text-muted'}">
-                  ${live ? 'LIVE PDF' : 'Paper ' + num}
+                  ${live ? (isHi ? 'लाइव PDF' : 'LIVE PDF') : (isHi ? 'पेपर ' + num : 'Paper ' + num)}
                 </span>
               </div>
               <h4 class="text-sm font-semibold text-ivory leading-snug">${title}</h4>
@@ -1105,12 +1154,12 @@
             </div>
             ${live
               ? `<div class="grid grid-cols-2 gap-2">
-                   <button onclick="openMksPdf('${title.replace(/'/g, "\\'")}', '${live.link}')" class="py-2 rounded-lg bg-gold text-obsidian text-xs font-semibold hover:opacity-90 transition">Read</button>
+                   <button onclick="openMksPdf('${title.replace(/'/g, "\\'")}', '${live.link}')" class="py-2 rounded-lg bg-gold text-obsidian text-xs font-semibold hover:opacity-90 transition">${isHi ? 'पढ़ें' : 'Read'}</button>
                    <a href="${getDriveDownloadUrl(live.link)}" target="_blank" rel="noopener" class="py-2 rounded-lg border gold-border text-gold text-xs font-semibold text-center hover:bg-gold/10 transition flex items-center justify-center gap-1">
                      <i data-lucide="download" class="w-3.5 h-3.5"></i> PDF
                    </a>
                  </div>`
-              : `<button disabled class="w-full py-2 rounded-lg bg-white/5 text-muted text-xs font-medium cursor-not-allowed">Coming Soon</button>`
+              : `<button disabled class="w-full py-2 rounded-lg bg-white/5 text-muted text-xs font-medium cursor-not-allowed">${isHi ? 'जल्द आ रहा है' : 'Coming Soon'}</button>`
             }
           </div>
         `;
@@ -1173,6 +1222,11 @@
     function openMksPdf(title, link) {
       document.getElementById('reader-title').textContent = title;
       document.getElementById('reader-body').innerHTML = `<iframe src="${link}" class="w-full h-[650px] rounded-xl border gold-border bg-obsidian" allow="autoplay"></iframe>`;
+      const trBtn = document.getElementById('reader-translate-btn');
+      if (trBtn) {
+        trBtn.href = `https://translate.google.com/translate?sl=en&tl=hi&u=${encodeURIComponent(getDriveDownloadUrl(link))}`;
+        trBtn.classList.toggle('hidden', window.state.language !== 'Hindi');
+      }
       navigate('reader');
     }
 
